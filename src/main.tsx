@@ -529,11 +529,7 @@ function Board({
           <button
             className={'minor ' + (!stashOpen ? 'chosen' : '')}
             onClick={() => setStashOpen(false)}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              const raw = e.dataTransfer.getData('application/arcane')
-              if (raw) controls.drop(JSON.parse(raw), 'board')
-            }}
+            data-drop-zone="board"
           >
             <LayoutGrid />
             Board
@@ -543,11 +539,7 @@ function Board({
             aria-expanded={stashOpen}
             aria-controls={stashOpen ? 'stash-panel' : undefined}
             onClick={() => setStashOpen((open) => !open)}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              const raw = e.dataTransfer.getData('application/arcane')
-              if (raw) controls.drop(JSON.parse(raw), 'stash')
-            }}
+            data-drop-zone="stash"
           >
             <Backpack />
             Stash · {r.stash.length}

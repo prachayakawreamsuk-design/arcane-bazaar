@@ -17,3 +17,7 @@ The two forced terminal-state unit tests supply controlled opponents. The journe
 ## Screenshots from the production preview
 
 [Menu](docs/menu.jpg) · [Heroes](docs/heroes.jpg) · [Events](docs/board.jpg) · [Stash and board](docs/stash.jpg) · [Merchant](docs/merchant.jpg) · [Skills](docs/skills.jpg) · [Battle](docs/battle.jpg) · [Result](docs/result.jpg)
+
+## Pointer alignment
+
+Chromium checked an off-center grab at two mouse positions, cancellation with Escape, locked slots, cross-row transfers and swaps. A separate check of the portable build with WebGL disabled measured the preview centers of one-, two- and three-slot items against the pointer at (354, 238). All were within one CSS pixel on both axes. The WebGL-only foil layer is skipped on the canvas fallback so it cannot obscure item art.

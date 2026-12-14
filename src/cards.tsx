@@ -1,4 +1,11 @@
-import { useState, type ReactNode, type CSSProperties } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+  type CSSProperties,
+} from 'react'
 import {
   X,
   Clock3,
@@ -74,6 +81,84 @@ export type Controls = {
   drop: (p: PickCard, z: Zone, dest?: number) => void
   rate: (c: Card) => number
 }
+// The browser drag image can include the tooltip and its offset. Keep the
+// preview in viewport coordinates, independent of the board's transforms.
+function useCardDrag(controls: Controls | undefined, source: PickCard) {
+  const moved = useRef(false)
+  const cleanup = useRef<() => void>(() => {})
+  useEffect(() => () => cleanup.current(), [])
+
+  function start(e: ReactPointerEvent<HTMLButtonElement>) {
+    if (!controls || e.button !== 0 || !e.isPrimary) return
+    cleanup.current()
+    moved.current = false
+    const tile: HTMLButtonElement = e.currentTarget
+    const { pointerId, clientX, clientY } = e
+    const listeners = new AbortController()
+    const options = { signal: listeners.signal }
+    let preview: HTMLElement | undefined
+    tile.setPointerCapture(pointerId)
+
+    function cancel() {
+      listeners.abort()
+      preview?.remove()
+      tile.classList.remove('drag-source')
+      if (tile.hasPointerCapture(pointerId))
+        tile.releasePointerCapture(pointerId)
+    }
+    cleanup.current = cancel
+    tile.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerId !== pointerId) return
+        if (!preview) {
+          if (Math.hypot(event.clientX - clientX, event.clientY - clientY) < 5)
+            return
+          moved.current = true
+          const bounds = tile.getBoundingClientRect()
+          preview = tile.cloneNode(true) as HTMLElement
+          preview.querySelector('.tip')?.remove()
+          preview.classList.remove('foil')
+          preview.classList.add('drag-preview')
+          preview.setAttribute('aria-hidden', 'true')
+          preview.style.width = bounds.width + 'px'
+          preview.style.height = bounds.height + 'px'
+          document.body.append(preview)
+          tile.classList.add('drag-source')
+        }
+        preview.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0) translate(-50%,-50%)`
+      },
+      options,
+    )
+    tile.addEventListener(
+      'pointerup',
+      (event) => {
+        if (event.pointerId !== pointerId) return
+        cancel()
+        if (!moved.current) return
+        const target = document
+          .elementFromPoint(event.clientX, event.clientY)
+          ?.closest<HTMLElement>('[data-drop-zone]')
+        const zone = target?.dataset.dropZone
+        if (zone !== 'board' && zone !== 'stash') return
+        const pos = target?.dataset.dropPos
+        controls.drop(source, zone, pos === undefined ? undefined : Number(pos))
+      },
+      options,
+    )
+    tile.addEventListener('lostpointercapture', cancel, options)
+    tile.addEventListener('pointercancel', cancel, options)
+    window.addEventListener('blur', cancel, options)
+    window.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape') cancel()
+      },
+      options,
+    )
+  }
+  return { start, moved }
+}
 export function Tile({
   c,
   state,
@@ -110,6 +195,7 @@ export function Tile({
             : item.tags.includes('Magic')
               ? 0xe096ff
               : 0xffe588
+  const drag = useCardDrag(controls, p)
   const active = state && tick - state.last < 6
   const inspect = action || (() => controls?.look(p))
   return (
@@ -130,25 +216,18 @@ export function Tile({
         } as CSSProperties
       }
       aria-label={item.name}
-      draggable={!!controls}
-      onClick={inspect}
+      data-drop-zone={controls && zone}
+      data-drop-pos={c.pos}
+      onPointerDown={drag.start}
+      onClick={(e) => {
+        if (!drag.moved.current || e.detail === 0) inspect()
+      }}
       onContextMenu={(e) => {
         e.preventDefault()
         inspect()
       }}
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
-      onDragStart={(e) => {
-        setHover(false)
-        e.dataTransfer.setData('application/arcane', JSON.stringify(p))
-        e.dataTransfer.effectAllowed = 'move'
-      }}
-      onDragOver={(e) => controls && e.preventDefault()}
-      onDrop={(e) => {
-        e.stopPropagation()
-        const raw = e.dataTransfer.getData('application/arcane')
-        if (raw && controls) controls.drop(JSON.parse(raw), zone, c.pos)
-      }}
     >
       <div
         className="picture"
@@ -216,11 +295,8 @@ export function Row({
           key={i}
           className={'slot ' + (i >= max ? 'locked' : '')}
           style={{ gridColumn: i + 1 }}
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            const raw = e.dataTransfer.getData('application/arcane')
-            if (raw && controls) controls.drop(JSON.parse(raw), zone, i)
-          }}
+          data-drop-zone={controls && zone}
+          data-drop-pos={i}
         >
           {i >= max ? <LockKeyhole /> : <Diamond />}
         </div>

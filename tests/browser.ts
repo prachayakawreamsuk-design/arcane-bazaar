@@ -71,6 +71,24 @@ try {
   assert.ok((await board.isVisible()) && (await stash.isVisible()))
   await shot('stash')
   const stored = stash.locator('.tile[data-id="24"]')
+  const bounds = await stored.boundingBox()
+  assert.ok(bounds)
+  await page.mouse.move(bounds.x + 12, bounds.y + 16)
+  await page.mouse.down()
+  for (const [x, y] of [
+    [340, 220],
+    [681, 491],
+  ]) {
+    await page.mouse.move(x, y)
+    const preview = await page.locator('.drag-preview').boundingBox()
+    assert.ok(preview)
+    assert.ok(Math.abs(preview.x + preview.width / 2 - x) < 1)
+    assert.ok(Math.abs(preview.y + preview.height / 2 - y) < 1)
+  }
+  await page.keyboard.press('Escape')
+  await page.mouse.up()
+  assert.equal(await page.locator('.drag-preview').count(), 0)
+  assert.equal((await read()).stash.length, 1)
   await stored.dragTo(board.locator('.slot').nth(6))
   assert.equal((await read()).stash.length, 1)
   await stored.dragTo(board.locator('.slot').nth(3))

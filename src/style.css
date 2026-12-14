@@ -845,8 +845,29 @@ nav button:hover,
   animation: reveal 0.35s;
   min-width: 0;
 }
-.tile[draggable='true'] {
+.tile[data-drop-zone] {
   cursor: grab;
+  touch-action: none;
+}
+.tile.drag-source {
+  opacity: 0.35;
+  cursor: grabbing;
+}
+.drag-source .tip {
+  display: none;
+}
+.tile.drag-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  animation: none;
+  transition: none;
+  opacity: 0.92;
+  box-shadow:
+    0 0.4rem 1.2rem #090418bd,
+    0 0 0.7rem var(--metal);
 }
 .tile:hover {
   transform: translateY(-0.44rem);

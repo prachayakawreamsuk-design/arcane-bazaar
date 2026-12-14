@@ -111,7 +111,8 @@ export async function startEffects() {
     }
   })
   try {
-    const { Application, Graphics, GlProgram, Filter } = await import('pixi.js')
+    const { Application, Graphics, GlProgram, Filter, RendererType } =
+      await import('pixi.js')
     const app = new Application()
     await app.init({
       resizeTo: window,
@@ -213,7 +214,11 @@ export async function startEffects() {
         app.ticker.maxFPS = [20, 30, 45, 60, 60][settings.quality]
         update = now + 0.15
         glow.clear()
-        if (settings.flash && settings.quality > 0)
+        if (
+          app.renderer.type === RendererType.WEBGL &&
+          settings.flash &&
+          settings.quality > 0
+        )
           document.querySelectorAll('.foil').forEach((el) => {
             const r = el.getBoundingClientRect()
             glow
