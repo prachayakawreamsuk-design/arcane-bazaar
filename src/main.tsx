@@ -51,6 +51,7 @@ import {
   trade,
   fuse,
   load,
+  fresh,
   save,
   options,
   choose,
@@ -795,7 +796,14 @@ function Wardrobe({
   )
 }
 function App() {
-  const [store, set] = useState(() => load(localStorage)),
+  const [store, set] = useState(() => {
+      try {
+        return load(window.localStorage)
+      } catch {
+        // A sandboxed document can throw before the Storage object exists.
+        return fresh()
+      }
+    }),
     [page, go] = useState('menu'),
     [dialog, open] = useState(''),
     [replay, watch] = useState<Duel>(),
