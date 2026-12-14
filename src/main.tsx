@@ -291,7 +291,7 @@ function Board({
   exit: () => void
   notify: (s: string) => void
 }) {
-  const [stash, toggle] = useState(false),
+  const [stashOpen, setStashOpen] = useState(false),
     [pick, look] = useState<PickCard>(),
     [busy, wait] = useState(false),
     [offer, inspect] = useState<number>(),
@@ -383,7 +383,7 @@ function Board({
             : 'Gain ' + (i === -2 ? 30 : 20) + ' max health',
         ]
   return (
-    <div className="run">
+    <div className={stashOpen ? 'run stash-open' : 'run'}>
       <div className="topLeft runLeft">
         <button
           className="round"
@@ -512,10 +512,23 @@ function Board({
         )}
       </div>
       <div className="lower">
+        {stashOpen && (
+          <div className="stash-panel" id="stash-panel">
+            <div className="row-name badge">
+              <Backpack /> Stash
+            </div>
+            <Row
+              cards={r.stash}
+              level={r.level}
+              controls={controls}
+              zone="stash"
+            />
+          </div>
+        )}
         <div className="boardLabel">
           <button
-            className={'minor ' + (!stash ? 'chosen' : '')}
-            onClick={() => toggle(false)}
+            className={'minor ' + (!stashOpen ? 'chosen' : '')}
+            onClick={() => setStashOpen(false)}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               const raw = e.dataTransfer.getData('application/arcane')
@@ -526,8 +539,10 @@ function Board({
             Board
           </button>
           <button
-            className={'minor ' + (stash ? 'chosen' : '')}
-            onClick={() => toggle(true)}
+            className={'minor ' + (stashOpen ? 'chosen' : '')}
+            aria-expanded={stashOpen}
+            aria-controls={stashOpen ? 'stash-panel' : undefined}
+            onClick={() => setStashOpen((open) => !open)}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               const raw = e.dataTransfer.getData('application/arcane')
@@ -538,11 +553,22 @@ function Board({
             Stash · {r.stash.length}
           </button>
           <div className="spacer" />
+          {stashOpen && (
+            <small className="drag-hint">
+              Drag between rows to move or swap
+            </small>
+          )}
+          <div className="spacer" />
           <button
             className="minor"
+            title={stashOpen ? 'Arrange stash' : 'Arrange board'}
             onClick={() =>
               update((r) => {
-                pack(r[stash ? 'stash' : 'board'].sort((a, b) => a.pos - b.pos))
+                pack(
+                  r[stashOpen ? 'stash' : 'board'].sort(
+                    (a, b) => a.pos - b.pos,
+                  ),
+                )
               })
             }
           >
@@ -553,12 +579,14 @@ function Board({
             Fusion
           </button>
         </div>
-        <Row
-          cards={stash ? r.stash : r.board}
-          level={r.level}
-          controls={controls}
-          zone={stash ? 'stash' : 'board'}
-        />
+        <div className="board-panel">
+          {stashOpen && (
+            <div className="row-name badge">
+              <LayoutGrid /> Board
+            </div>
+          )}
+          <Row cards={r.board} level={r.level} controls={controls} />
+        </div>
         <div className="hud frame">
           <div>
             <div className="hearts">
@@ -1090,10 +1118,11 @@ function App() {
                 </p>
                 <h3>Prepare your board</h3>
                 <p>
-                  Drag to move or swap items. Click a card to upgrade, sell or
-                  stash it. Only equipped items fight. Each level opens another
-                  slot up to ten. Equip touching cards to trigger neighbor
-                  effects.
+                  Open Stash to see both rows. Drag between them to move or swap
+                  items. Click Stash again to close it. Click a card to upgrade,
+                  sell or stash it. Only equipped items fight. Each level opens
+                  another slot up to ten. Equip touching cards to trigger
+                  neighbor effects.
                 </p>
                 <h3>Fight automatically</h3>
                 <p>

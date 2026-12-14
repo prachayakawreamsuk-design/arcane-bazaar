@@ -6,7 +6,7 @@ Test environment used Node 24.22.3, Vite 8.4.3 and headless Chromium on Linux. T
 |---|---|
 | npm test | 9 passed, 0 failed. Covers artwork, capacity, swap, combat lock, trade, fusion, recovery, PvE, cooldowns, simultaneous lethal events, deterministic replay, bounded chains, victory, defeat and level-up progression |
 | npm run build | TypeScript and production bundling passed. Vite reported nonfatal Lucide module directive warnings |
-| npm run browser | Passed against dist. Checked menu dialogs, item search, settings, drag, stash, upgrade, buy, sale, reload, six event choices, midnight, locked reload, log, result, replay and day two |
+| npm run browser | Passed against dist. Checked menu dialogs, item search, settings, upgrade, buy, sale, reload, six event choices, midnight, locked reload, log, result, replay and day two. The stash test opens both rows, rejects a locked slot, moves a two-slot card in both directions, swaps occupied cards and checks both ways to close storage |
 | Ghost API | Isolated second session received the first saved player build. An invalid board returned HTTP 400. The first empty-pool encounter had the developer label |
 | npm run balance | 3,000 duels completed |
 | npm run journeys | 120 runs terminated under standard rules |
@@ -16,4 +16,4 @@ The two forced terminal-state unit tests supply controlled opponents. The journe
 
 ## Screenshots from the production preview
 
-[Menu](docs/menu.jpg) · [Heroes](docs/heroes.jpg) · [Events](docs/board.jpg) · [Merchant](docs/merchant.jpg) · [Skills](docs/skills.jpg) · [Battle](docs/battle.jpg) · [Result](docs/result.jpg)
+[Menu](docs/menu.jpg) · [Heroes](docs/heroes.jpg) · [Events](docs/board.jpg) · [Stash and board](docs/stash.jpg) · [Merchant](docs/merchant.jpg) · [Skills](docs/skills.jpg) · [Battle](docs/battle.jpg) · [Result](docs/result.jpg)

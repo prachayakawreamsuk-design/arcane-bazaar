@@ -233,7 +233,7 @@ export function Row({
           controls={controls}
           state={state?.cards.find((x) => x.pos === c.pos)}
           tick={tick}
-          rate={rate?.(c) || controls?.rate(c)}
+          rate={zone === 'stash' ? 1 : rate?.(c) || controls?.rate(c)}
         />
       ))}
     </div>

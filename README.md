@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. Choose Play, pick a hero, then pick one encounter per period. Click or right-click a card to inspect, sell, upgrade or move it. Drag to a slot, item or stash tab to move or swap. The board fights automatically. The stash stays inactive. Review the combat log with the scroll button. Open Chronicle on the main menu to watch saved battles.
+Open the local address printed by Vite. Choose Play, pick a hero, then pick one encounter per period. Click or right-click a card to inspect, sell, upgrade or move it. Click Stash to keep storage open above the active board. Drag items between rows to move or swap them. Click Stash again or Board to close storage. The board fights automatically. The stash stays inactive. Review the combat log with the scroll button. Open Chronicle on the main menu to watch saved battles.
 
 เกมบันทึกอัตโนมัติในเบราว์เซอร์ เลือก Continue เพื่อเล่นต่อ ชนะการดวลตอนเที่ยงคืนให้ครบ 10 ครั้งก่อนเสียหัวใจ 5 ดวง การแพ้หรือเสมอเสีย 1 ดวง การล่ามอนสเตอร์ไม่เสียหัวใจ
 
