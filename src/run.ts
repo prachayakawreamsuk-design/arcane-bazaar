@@ -9,7 +9,7 @@ export type Run={hero:number,seed:number,day:number,period:number,gold:number,he
 export type Store={version:number,run?:Run,coins:number,history:{wins:number,hero:number,seed:number}[],replays:Duel[],seen:number[],chests:string[],skin:number,settings:{music:number,sound:number,quality:number,flash:boolean,shake:boolean}}
 export const fresh=():Store=>({version:1,coins:0,history:[],replays:[],seen:[],chests:[],skin:0,settings:{music:25,sound:45,quality:2,flash:true,shake:true}})
 const key='arcane-market-v1'
-export function load(storage:Storage){
+export function load(storage:Storage):Store{
  for(const k of [key,key+'-backup'])try{
  const v=JSON.parse(storage.getItem(k)||'null')
  if(v?.version===1&&Array.isArray(v.replays)&&Array.isArray(v.seen)&&(!v.run||Array.isArray(v.run.board)&&heroes[v.run.hero]))return {...fresh(),...v,settings:{...fresh().settings,...v.settings}}
