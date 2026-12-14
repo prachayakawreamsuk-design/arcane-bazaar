@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "tsx --test tests/*.test.ts",
     "balance": "tsx tests/balance.ts",
-    "browser": "tsx tests/browser.ts"
+    "browser": "tsx tests/browser.ts",
+    "portable": "node scripts/portable.mjs",
+    "journeys": "tsx tests/journeys.ts"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",

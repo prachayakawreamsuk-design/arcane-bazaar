@@ -1,62 +1,132 @@
-import type {Signal} from './battle'
-import type {Store} from './run'
-type Settings=Store['settings']
-let settings:Settings
-let ctx:AudioContext|undefined,lastSound=0,theme='menu',beat=0
-export function config(s:Settings,m:string){settings=s;theme=m}
-function note(freq:number,duration:number,gain:number,delay=0,type:OscillatorType='sine'){
- if(!ctx||!gain)return
- const t=ctx.currentTime+delay,osc=ctx.createOscillator(),amp=ctx.createGain()
- osc.type=type;osc.frequency.value=freq
- amp.gain.setValueAtTime(.00001,t);amp.gain.exponentialRampToValueAtTime(gain,t+.025)
- amp.gain.exponentialRampToValueAtTime(.00001,t+duration)
- osc.connect(amp).connect(ctx.destination);osc.start(t);osc.stop(t+duration)
+import type { Signal } from './battle'
+import type { Store } from './run'
+type Settings = Store['settings']
+let settings: Settings
+let ctx: AudioContext | undefined,
+  lastSound = 0,
+  theme = 'menu',
+  beat = 0
+export function config(s: Settings, m: string) {
+  settings = s
+  theme = m
 }
-function score(){
- const battle=theme==='battle',base=theme==='shop'?146.83:battle?110:130.81
- const n=[0,7,12,15,19,15,12,7,-2,5,10,14,17,14,10,5][beat%16]
- const volume=settings.music*.00075
- note(base*2**(n/12),1.6,volume,0,'triangle')
- if(beat%4===0){note(base*(beat%16<8?1:.891)/2,3,volume*1.4);note(base*3,2.5,volume*.3,.15)}
- if(battle)note(55,0.24,volume*3,0,'triangle')
- beat++;setTimeout(score,battle?260:510)
+function note(
+  freq: number,
+  duration: number,
+  gain: number,
+  delay = 0,
+  type: OscillatorType = 'sine',
+) {
+  if (!ctx || !gain) return
+  const t = ctx.currentTime + delay,
+    osc = ctx.createOscillator(),
+    amp = ctx.createGain()
+  osc.type = type
+  osc.frequency.value = freq
+  amp.gain.setValueAtTime(0.00001, t)
+  amp.gain.exponentialRampToValueAtTime(gain, t + 0.025)
+  amp.gain.exponentialRampToValueAtTime(0.00001, t + duration)
+  osc.connect(amp).connect(ctx.destination)
+  osc.start(t)
+  osc.stop(t + duration)
 }
-export function tone(kind:string){
- if(!ctx&&window.AudioContext){ctx=new AudioContext();score()}
- if(!ctx)return
- const v=settings.sound*.0014
- if(['victory','upgrade','defeat','coin'].includes(kind)){
- const arpeggio=kind==='defeat'?[392,330,261,196]:kind==='coin'?[900,1250]:[392,494,587,784]
- arpeggio.forEach((f,i)=>note(f,.8,v,i*.09));return
- }
- if(ctx.currentTime-lastSound<.06)return
- lastSound=ctx.currentTime
- const freq:Record<string,number>={hit:88,fire:73,shield:240,ice:960,time:520,magic:440,heal:640,poison:155}
- const f=freq[kind]||660
- note(f,.26,v,0,'triangle');note(f*1.5,.43,v*.6,.045)
+function score() {
+  const battle = theme === 'battle',
+    base = theme === 'shop' ? 146.83 : battle ? 110 : 130.81
+  const n = [0, 7, 12, 15, 19, 15, 12, 7, -2, 5, 10, 14, 17, 14, 10, 5][
+    beat % 16
+  ]
+  const volume = settings.music * 0.00075
+  note(base * 2 ** (n / 12), 1.6, volume, 0, 'triangle')
+  if (beat % 4 === 0) {
+    note((base * (beat % 16 < 8 ? 1 : 0.891)) / 2, 3, volume * 1.4)
+    note(base * 3, 2.5, volume * 0.3, 0.15)
+  }
+  if (battle) note(55, 0.24, volume * 3, 0, 'triangle')
+  beat++
+  setTimeout(score, battle ? 260 : 510)
 }
-const colors:Record<string,number>={fire:0xff6823,shield:0x559dff,ice:0xa4eeff,time:0x26ffcb,magic:0xcb73ff,heal:0xffef86,poison:0x8fff54,hit:0xffcd65}
-export let burst=(_x:number,_y:number,_kind:string,_end?:number)=>{}
-export function signal(e:Signal){
- const box=document.querySelector('[data-side="'+e.side+'"] [data-pos="'+e.pos+'"]')?.getBoundingClientRect()
- if(!box)return
- burst(box.left+box.width/2,box.top+box.height/2,e.kind,e.damage?(e.side?innerHeight*.83:innerHeight*.17):undefined)
- tone(e.kind)
+export function tone(kind: string) {
+  if (!ctx && window.AudioContext) {
+    ctx = new AudioContext()
+    score()
+  }
+  if (!ctx) return
+  const v = settings.sound * 0.0014
+  if (['victory', 'upgrade', 'defeat', 'coin'].includes(kind)) {
+    const arpeggio =
+      kind === 'defeat'
+        ? [392, 330, 261, 196]
+        : kind === 'coin'
+          ? [900, 1250]
+          : [392, 494, 587, 784]
+    arpeggio.forEach((f, i) => note(f, 0.8, v, i * 0.09))
+    return
+  }
+  if (ctx.currentTime - lastSound < 0.06) return
+  lastSound = ctx.currentTime
+  const freq: Record<string, number> = {
+    hit: 88,
+    fire: 73,
+    shield: 240,
+    ice: 960,
+    time: 520,
+    magic: 440,
+    heal: 640,
+    poison: 155,
+  }
+  const f = freq[kind] || 660
+  note(f, 0.26, v, 0, 'triangle')
+  note(f * 1.5, 0.43, v * 0.6, 0.045)
 }
-export async function startEffects(){
- document.addEventListener('pointerdown',e=>{
- if((e.target as Element).closest('button, [draggable=true]')){
- tone('tap');burst(e.clientX,e.clientY,'fire')
- }
- })
- try{
- const {Application,Graphics,GlProgram,Filter}=await import('pixi.js')
- const app=new Application()
- await app.init({resizeTo:window,backgroundAlpha:0,preference:'webgl',autoDensity:true,resolution:1})
- app.canvas.id='effects';document.body.append(app.canvas)
- const glow=new Graphics(),dust=new Graphics()
- app.stage.addChild(glow,dust)
- const glProgram=GlProgram.from({vertex:`
+const colors: Record<string, number> = {
+  fire: 0xff6823,
+  shield: 0x559dff,
+  ice: 0xa4eeff,
+  time: 0x26ffcb,
+  magic: 0xcb73ff,
+  heal: 0xffef86,
+  poison: 0x8fff54,
+  hit: 0xffcd65,
+}
+export let burst = (_x: number, _y: number, _kind: string, _end?: number) => {}
+export function signal(e: Signal) {
+  const box = document
+    .querySelector('[data-side="' + e.side + '"] [data-pos="' + e.pos + '"]')
+    ?.getBoundingClientRect()
+  if (!box) return
+  burst(
+    box.left + box.width / 2,
+    box.top + box.height / 2,
+    e.kind,
+    e.damage ? (e.side ? innerHeight * 0.83 : innerHeight * 0.17) : undefined,
+  )
+  tone(e.kind)
+}
+export async function startEffects() {
+  document.addEventListener('pointerdown', (e) => {
+    if ((e.target as Element).closest('button, [draggable=true]')) {
+      tone('tap')
+      burst(e.clientX, e.clientY, 'fire')
+    }
+  })
+  try {
+    const { Application, Graphics, GlProgram, Filter } = await import('pixi.js')
+    const app = new Application()
+    await app.init({
+      resizeTo: window,
+      backgroundAlpha: 0,
+      preference: 'webgl',
+      autoDensity: true,
+      resolution: 1,
+    })
+    app.canvas.id = 'effects'
+    document.body.append(app.canvas)
+    const glow = new Graphics(),
+      dust = new Graphics()
+    app.stage.addChild(glow, dust)
+    const glProgram = GlProgram.from({
+      vertex: `
  in vec2 aPosition;
  out vec2 vTextureCoord;
  uniform vec4 uInputSize;
@@ -68,7 +138,8 @@ export async function startEffects(){
  p.y=p.y*(2.0*uOutputTexture.z/uOutputTexture.y)-uOutputTexture.z;
  gl_Position=vec4(p,0.,1.);
  vTextureCoord=aPosition*(uOutputFrame.zw*uInputSize.zw);
- }`,fragment:`
+ }`,
+      fragment: `
  in vec2 vTextureCoord;
  uniform sampler2D uTexture;
  uniform float uTime;
@@ -79,52 +150,152 @@ export async function startEffects(){
  float wave=0.5+0.5*sin(x*26.-uTime*1.9+0.15*sin(36.*vTextureCoord.y+uTime));
  float shine=pow(wave,24.)*0.19;
  finalColor=c*shine;
- }`})
- const foil=new Filter({glProgram,resources:{shine:{uTime:{value:0,type:'f32'}}}})
- glow.filters=[foil]
- type Particle={x:number,y:number,v:number,w:number,t:number,life:number,color:number,end?:number}
- let sparks:Particle[]=[]
- const motes=Array.from({length:200},()=>({x:Math.random(),y:Math.random(),rate:Math.random(),z:Math.random()}))
- burst=(x,y,k,end)=>{
- if(!settings.flash)return
- const color=colors[k]||colors.hit
- for(let i=0;i<10+settings.quality*7;i++){
- const a=Math.random()*6.28,s=35+Math.random()*175
- sparks.push({x,y,v:Math.cos(a)*s,w:Math.sin(a)*s-70,t:0,life:.25+Math.random()*.55,color})
- }
- if(end)sparks.push({x,y,v:0,w:0,t:0,life:.34,color,end})
- sparks=sparks.slice(-480)
- }
- let update=0
- app.ticker.maxFPS=60
- app.ticker.add(t=>{
- const dt=t.deltaMS/1000,now=performance.now()/1000
- foil.resources.shine.uniforms.uTime=now
- if(now>update){app.ticker.maxFPS=[20,30,45,60,60][settings.quality];update=now+.15;glow.clear()
- if(settings.flash&&settings.quality>0)document.querySelectorAll('.foil').forEach(el=>{
- const r=el.getBoundingClientRect()
- glow.roundRect(r.left+4,r.top+4,r.width-8,r.height-8,9).fill(Number((el as HTMLElement).dataset.tint)||0xffdd95)
- })}
- dust.clear()
- if(settings.flash)for(const m of motes.slice(0,40+settings.quality*35)){
- const x=m.x*innerWidth+Math.sin(now*m.rate*1.4)*25,y=((m.y+10-(now*(.016+m.rate*.045))%1)%1)*innerHeight
- const a=(.55+.42*Math.sin(m.z*45+now*2.5))
- dust.circle(x,y,4*m.z).fill({color:0xff7700,alpha:.12*a})
- dust.circle(x,y,.6+m.z*1.3).fill({color:0xffdf84,alpha:a})
- }
- sparks=sparks.filter(p=>(p.t+=dt)<p.life)
- for(const p of sparks){
- const f=p.t/p.life
- if(p.end){
- const x=p.x+(innerWidth/2-p.x)*f,y=p.y+(p.end-p.y)*f
- for(const radius of [20,10,5])dust.circle(x,y,radius).fill({color:p.color,alpha:4/radius})
- dust.moveTo(x,y).lineTo(x-(innerWidth/2-p.x)*.1,y-(p.end-p.y)*.1).stroke({color:p.color,width:4})
- }else{
- p.x+=p.v*dt;p.y+=p.w*dt;p.w+=160*dt
- dust.circle(p.x,p.y,6*(1-f)).fill({color:p.color,alpha:.3})
- dust.moveTo(p.x,p.y).lineTo(p.x-p.v*.035,p.y-p.w*.035).stroke({color:f<.3?0xffefa0:p.color,width:2,alpha:1-f})
- }
- }
- })
- }catch(e){console.warn('WebGL effects unavailable',e);document.body.classList.add('fallback')}
+ }`,
+    })
+    const foil = new Filter({
+      glProgram,
+      resources: { shine: { uTime: { value: 0, type: 'f32' } } },
+    })
+    glow.filters = [foil]
+    type Particle = {
+      x: number
+      y: number
+      v: number
+      w: number
+      t: number
+      life: number
+      color: number
+      end?: number
+    }
+    let sparks: Particle[] = []
+    let waves: {
+      x: number
+      y: number
+      kind: string
+      color: number
+      t: number
+    }[] = []
+    const motes = Array.from({ length: 200 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      rate: Math.random(),
+      z: Math.random(),
+    }))
+    burst = (x, y, k, end) => {
+      if (!settings.flash) return
+      const color = colors[k] || colors.hit
+      waves.push({ x, y, kind: k, color, t: 0 })
+      waves = waves.slice(-12)
+      for (let i = 0; i < 10 + settings.quality * 7; i++) {
+        const a = Math.random() * 6.28,
+          s = 35 + Math.random() * 175
+        sparks.push({
+          x,
+          y,
+          v: Math.cos(a) * s,
+          w: Math.sin(a) * s - 70,
+          t: 0,
+          life: 0.25 + Math.random() * 0.55,
+          color,
+        })
+      }
+      if (end !== undefined)
+        sparks.push({ x, y, v: 0, w: 0, t: 0, life: 0.34, color, end })
+      sparks = sparks.slice(-480)
+    }
+    let update = 0
+    app.ticker.maxFPS = 60
+    app.ticker.add((t) => {
+      const dt = t.deltaMS / 1000,
+        now = performance.now() / 1000
+      foil.resources.shine.uniforms.uTime = now
+      if (now > update) {
+        app.ticker.maxFPS = [20, 30, 45, 60, 60][settings.quality]
+        update = now + 0.15
+        glow.clear()
+        if (settings.flash && settings.quality > 0)
+          document.querySelectorAll('.foil').forEach((el) => {
+            const r = el.getBoundingClientRect()
+            glow
+              .roundRect(r.left + 4, r.top + 4, r.width - 8, r.height - 8, 9)
+              .fill(Number((el as HTMLElement).dataset.tint) || 0xffdd95)
+          })
+      }
+      dust.clear()
+      if (settings.flash)
+        for (const m of motes.slice(0, 40 + settings.quality * 35)) {
+          const x = m.x * innerWidth + Math.sin(now * m.rate * 1.4) * 25,
+            y =
+              ((m.y + 10 - ((now * (0.016 + m.rate * 0.045)) % 1)) % 1) *
+              innerHeight
+          const a = 0.55 + 0.42 * Math.sin(m.z * 45 + now * 2.5)
+          dust.circle(x, y, 4 * m.z).fill({ color: 0xff7700, alpha: 0.12 * a })
+          dust.circle(x, y, 0.6 + m.z * 1.3).fill({ color: 0xffdf84, alpha: a })
+        }
+      waves = waves.filter((w) => (w.t += dt) < 0.55 && settings.flash)
+      for (const wave of waves) {
+        const { x, y, color, kind } = wave,
+          f = wave.t / 0.55,
+          r = (1 - (1 - f) ** 3) * Math.min(innerWidth * 0.06, 90),
+          alpha = 1 - f
+        if (kind === 'ice' || kind === 'time') {
+          for (let j = 0; j < 12; j++) {
+            const angle = (j * Math.PI) / 6 + (kind === 'time' ? f * 1.3 : 0)
+            const vx = Math.cos(angle) * r,
+              vy = Math.sin(angle) * r
+            dust
+              .moveTo(x + vx * 0.75, y + vy * 0.75)
+              .lineTo(x + vx, y + vy)
+              .stroke({ width: 2, alpha, color })
+          }
+        }
+        if (kind === 'magic' || kind === 'time' || kind === 'shield') {
+          dust.circle(x, y, r).stroke({ width: 2, alpha, color })
+          dust
+            .circle(x, y, 0.68 * r)
+            .stroke({ width: 1.5, alpha, color: 0xfff9cf })
+        }
+        if (kind === 'fire' || kind === 'heal' || kind === 'poison') {
+          for (let i = 1; i <= 3; i++)
+            dust
+              .circle(x, y - r * 0.27, r * 0.26 * i)
+              .fill({ color, alpha: alpha * 0.18 })
+        }
+      }
+      sparks = sparks.filter((p) => (p.t += dt) < p.life)
+      for (const p of sparks) {
+        const f = p.t / p.life
+        if (p.end) {
+          const x = p.x + (innerWidth / 2 - p.x) * f,
+            y = p.y + (p.end - p.y) * f
+          for (const radius of [20, 10, 5])
+            dust
+              .circle(x, y, radius)
+              .fill({ color: p.color, alpha: 4 / radius })
+          dust
+            .moveTo(x, y)
+            .lineTo(x - (innerWidth / 2 - p.x) * 0.1, y - (p.end - p.y) * 0.1)
+            .stroke({ color: p.color, width: 4 })
+        } else {
+          p.x += p.v * dt
+          p.y += p.w * dt
+          p.w += 160 * dt
+          dust
+            .circle(p.x, p.y, 6 * (1 - f))
+            .fill({ color: p.color, alpha: 0.3 })
+          dust
+            .moveTo(p.x, p.y)
+            .lineTo(p.x - p.v * 0.035, p.y - p.w * 0.035)
+            .stroke({
+              color: f < 0.3 ? 0xffefa0 : p.color,
+              width: 2,
+              alpha: 1 - f,
+            })
+        }
+      }
+    })
+  } catch (e) {
+    console.warn('WebGL effects unavailable', e)
+    document.body.classList.add('fallback')
+  }
 }
