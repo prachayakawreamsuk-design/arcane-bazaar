@@ -77,6 +77,7 @@ import {
   type PickCard,
   type Controls,
 } from './cards'
+import { Laboratory } from './Laboratory'
 import { Arena } from './Arena'
 import { config, startEffects, tone } from './fx'
 type Update = (fn: (r: Run, s: Store) => void) => void
@@ -165,6 +166,8 @@ function Menu({
           <ScrollText />
           Chronicle
         </button>
+        <i />
+        <button onClick={() => open('VFX Laboratory')}>✧ VFX Laboratory</button>
         <i />
         <button onClick={() => open('How to play')}>
           <CircleHelp />
@@ -917,7 +920,8 @@ function App() {
             />
           )
         )}
-        {dialog && (
+        {dialog === 'VFX Laboratory' && <Laboratory close={close} />}
+        {dialog && dialog !== 'VFX Laboratory' && (
           <Modal
             title={dialog}
             close={close}

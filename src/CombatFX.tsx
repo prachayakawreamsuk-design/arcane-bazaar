@@ -1,27 +1,27 @@
-import { useLayoutEffect, useRef, useState, useMemo } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react'
 import type { Duel, simulate } from './battle'
 import { items } from './catalog'
 import { signatures } from './signatures'
 import { glyph } from './CardEffects'
 
 type Sim = ReturnType<typeof simulate>
-type Point = { x: number; y: number }
-type Kind = 'strike' | 'guard' | 'heal' | 'control' | 'boost' | 'recoil'
-type Flight = {
-  id: number
-  start: number
-  end: number
-  side: number
-  pos: number
-  target: number
-  dest: number
-  kind: Kind
-  weight: number
-  blocked: number
-}
+import {
+  key,
+  position,
+  impactFlags,
+  defaults,
+  profiles,
+  schools,
+  type Flight,
+  type Point,
+  type Kind,
+  type Presets,
+} from './vfx'
+import { VFXEngine } from './VFXEngine'
+import { setAmbient, impactSound, fxQuality } from './fx'
 const list = (n: number) => Array.from({ length: n }, (_, i) => i)
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
-const key = (side: number, pos: number) => side * 11 + pos + 1
+
 const turn = Math.PI * 2
 
 // The duel is already recorded. Back-time only the artwork so contact, HP and
@@ -152,7 +152,7 @@ function Spell({
   const from = points[key(f.side, f.pos)],
     to = points[key(f.target, f.dest)]
   if (!from || !to) return null
-  const [motif, route, , hex] = signatures[id]
+  const [motif, , , hex] = signatures[id]
   const rune = id === 27,
     coil = id === 7,
     wand = id === 29,
@@ -173,34 +173,7 @@ function Spell({
   const scale = f.weight * (minor ? 0.8 : 1)
   const count = minor ? 4 : 8
   const dir = f.side ? 1 : -1
-  const here = (p: number) => {
-    const q = fist ? p * p : wand ? Math.sqrt(p) : p
-    const arc = Math.sin(Math.PI * q)
-    const curve = {
-      strike: 0,
-      fan: 110,
-      pour: -88,
-      lock: 44,
-      orbit: 135,
-      sides: 110,
-      rain: -120,
-      rise: 55,
-      vortex: -80,
-      sweep: 155,
-      twin: -55,
-      leap: 90,
-    }[route]
-    return {
-      x:
-        from.x +
-        (to.x - from.x) * q +
-        arc * (curve * dir + (coil ? 40 * Math.sin(turn * q) : 0)),
-      y:
-        from.y +
-        (to.y - from.y) * q +
-        arc * (f.side === f.target ? dir * (kind === 'boost' ? 135 : 230) : 0),
-    }
-  }
+  const here = (p: number) => position(f, from, to, p)
   const head = here(progress)
   const icon = (
     i: number,
@@ -451,7 +424,11 @@ export function CombatFX({
   sim,
   duel,
   tick,
+  speed,
+  presets,
 }: {
+  speed: number
+  presets: Presets
   sim: Sim
   duel: Duel
   tick: number
@@ -469,107 +446,187 @@ export function CombatFX({
     )
     return () => observer.disconnect()
   }, [duel])
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const engine = useRef<VFXEngine | undefined>(undefined)
+  useLayoutEffect(() => {
+    setAmbient(false)
+    const renderer = new VFXEngine(canvas.current!)
+    engine.current = renderer
+    return () => {
+      renderer.destroy()
+      setAmbient(true)
+    }
+  }, [])
+  const flags = useMemo(() => impactFlags(sim), [sim])
+  const special = useMemo(
+    () => flags.filter((e) => e.crit || e.broken),
+    [flags],
+  )
   const flights = useMemo(() => choreography(sim, duel), [sim, duel])
+  const previous = useRef(tick - 1)
+  useEffect(() => {
+    const last = previous.current
+    previous.current = tick
+    if (!speed || tick <= last || tick - last > 12) return
+    const events = sim.log.filter((e) => e.tick > last && e.tick <= tick)
+    const e =
+      events.find((e) => e.crit) ||
+      events.find((e) => e.pos >= 0) ||
+      events.at(-1)
+    if (!e) return
+    const card = (e.side ? duel.enemy : duel.player).board.find(
+      (c) => c.pos === e.pos,
+    )
+    const source =
+      card?.id ?? flights.find((f) => f.end === e.tick && f.side === e.side)?.id
+    const profile = source !== undefined ? profiles[source] : undefined
+    const recent = special.filter((e) => e.tick > last && e.tick <= tick)
+    impactSound(
+      profile ? schools[profile.school][2] : 180,
+      source !== undefined ? (presets[source] || defaults).volume : 100,
+      recent.some((e) => e.crit),
+      recent.some((e) => e.broken),
+      !!profile?.ultimate,
+    )
+  }, [tick, speed, sim, duel, special, presets, flights])
   const visible = flights
     .filter((f) => f.start <= tick && f.end + (f.weight > 1.2 ? 12 : 8) > tick)
     .sort((a, b) => a.weight - b.weight)
+  useLayoutEffect(() => {
+    engine.current?.update({
+      tick,
+      speed,
+      points,
+      flights: visible,
+      duel,
+      flags: special,
+      presets,
+      quality: fxQuality(),
+    })
+  })
   return (
-    <svg
-      ref={svg}
-      className="combat-fx"
-      viewBox="0 0 1600 900"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="spell-bloom">
-          <stop stopColor="white" stopOpacity=".94" />
-          <stop offset=".32" stopColor="white" stopOpacity=".29" />
-          <stop offset="1" stopColor="white" stopOpacity="0" />
-        </radialGradient>
-        <mask
-          id="glow-mask"
-          maskContentUnits="objectBoundingBox"
-          x="0"
-          y="0"
-          width="1"
-          height="1"
-        >
-          <circle cx=".5" cy=".5" r=".5" fill="url(#spell-bloom)" />
-        </mask>
-      </defs>
-      {[0, 1].map((side) => {
-        const p = points[key(side, -1)]
-        return p && sim.frames[tick][side].shield > 0 ? (
-          <g
-            key={side}
-            transform={`translate(${p.x} ${p.y})`}
-            stroke="#83defb"
-            fill="#73ceff"
-            fillOpacity=".08"
-            strokeWidth="2"
+    <>
+      <canvas className="vfx-surface" aria-hidden="true" ref={canvas} />
+      <svg
+        ref={svg}
+        className="combat-fx"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="spell-bloom">
+            <stop stopColor="white" stopOpacity=".94" />
+            <stop offset=".32" stopColor="white" stopOpacity=".29" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask
+            id="glow-mask"
+            maskContentUnits="objectBoundingBox"
+            x="0"
+            y="0"
+            width="1"
+            height="1"
           >
-            <circle r="43" />
-            <path
-              d="M0 -47L33 -33 46 0 33 33 0 47 -33 33 -46 0 -33 -33Z"
-              opacity=".75"
+            <circle cx=".5" cy=".5" r=".5" fill="url(#spell-bloom)" />
+          </mask>
+        </defs>
+        {[0, 1].map((side) => {
+          const p = points[key(side, -1)]
+          return p && sim.frames[tick][side].shield > 0 ? (
+            <g
+              key={side}
+              transform={`translate(${p.x} ${p.y})`}
+              stroke="#83defb"
+              fill="#73ceff"
+              fillOpacity=".08"
+              strokeWidth="2"
+            >
+              <circle r="43" />
+              <path
+                d="M0 -47L33 -33 46 0 33 33 0 47 -33 33 -46 0 -33 -33Z"
+                opacity=".75"
+              />
+            </g>
+          ) : null
+        })}
+        <g className="cast-trails">
+          {visible.map((f, i) => (
+            <Spell
+              key={i}
+              flight={f}
+              tick={tick}
+              points={points}
+              minor={visible.length > 3 && i < visible.length - 2}
             />
-          </g>
-        ) : null
-      })}
-      <g className="cast-trails">
-        {visible.map((f, i) => (
-          <Spell
-            key={i}
-            flight={f}
-            tick={tick}
-            points={points}
-            minor={visible.length > 3 && i < visible.length - 2}
-          />
-        ))}
-      </g>
-      {[0, 1].map((side) => {
-        const p = points[key(side, -1)]
-        if (!p) return null
-        const a = amounts(sim, tick, side)
-        return (
-          <g
-            key={side}
-            className="result-values"
-            transform={`translate(${p.x - 61} ${p.y})`}
-            textAnchor="end"
-          >
-            {a.damage > 0 && (
-              <text fill="#ffab82" y="-6">
-                −{a.damage}
-                {a.crit ? '!' : ''}
-              </text>
-            )}
-            {a.block > 0 && (
-              <text fill="#98ebff" fontSize="27" y="28">
-                Block {a.block}
-              </text>
-            )}
-            {a.heal > 0 && (
-              <text fill="#8bffbe" x="500" textAnchor="start" y="-6">
-                +{a.heal}
-              </text>
-            )}
-            {(a.shield > 0 || a.strip > 0) && (
-              <text
-                fill="#96dbff"
-                x="500"
-                textAnchor="start"
-                y="27"
-                fontSize="26"
-              >
-                Ward {a.shield ? '+' + a.shield : ''}
-                {a.strip ? ' −' + a.strip : ''}
-              </text>
-            )}
-          </g>
-        )
-      })}
-    </svg>
+          ))}
+        </g>
+        {[0, 1].map((side) => {
+          const p = points[key(side, -1)]
+          if (!p) return null
+          const a = amounts(sim, tick, side)
+          const recent = special.filter(
+            (e) => e.side === side && tick >= e.tick && tick - e.tick < 10,
+          )
+          const broken = recent.some((e) => e.broken)
+          const newest = sim.log
+            .filter(
+              (e) =>
+                e.tick <= tick &&
+                (e.side === side ? e.heal || e.shield : e.damage),
+            )
+            .at(-1)
+          const rise = newest ? Math.min(9, (tick - newest.tick) * 1.2) : 0
+          return (
+            <g
+              key={side}
+              className="result-values"
+              transform={`translate(${p.x - 61} ${p.y - rise})`}
+              textAnchor="end"
+            >
+              {(broken || a.crit) && (
+                <text
+                  className="accent-value"
+                  x="-6"
+                  y="-38"
+                  fontSize="23"
+                  fill={broken ? '#9ceeff' : '#ffc157'}
+                >
+                  {broken ? 'SHATTER' : 'CRITICAL'}
+                </text>
+              )}
+              {a.damage > 0 && (
+                <text fill="#ffab82" y="-6">
+                  −{a.damage}
+                  {a.crit ? '!' : ''}
+                </text>
+              )}
+              {a.block > 0 && (
+                <text fill="#98ebff" fontSize="27" y="28">
+                  Block {a.block}
+                </text>
+              )}
+              {a.heal > 0 && (
+                <text fill="#8bffbe" x="500" textAnchor="start" y="-6">
+                  +{a.heal}
+                </text>
+              )}
+              {(a.shield > 0 || a.strip > 0) && (
+                <text
+                  fill="#96dbff"
+                  x="500"
+                  textAnchor="start"
+                  y="27"
+                  fontSize="26"
+                >
+                  Ward {a.shield ? '+' + a.shield : ''}
+                  {a.strip ? ' −' + a.strip : ''}
+                </text>
+              )}
+            </g>
+          )
+        })}
+      </svg>
+    </>
   )
 }

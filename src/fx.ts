@@ -89,6 +89,12 @@ const colors: Record<string, number> = {
   hit: 0xffcd65,
 }
 export let burst = (_x: number, _y: number, _kind: string) => {}
+let ambient = true
+let toggleAmbient: ((on: boolean) => void) | undefined
+export function setAmbient(on: boolean) {
+  ambient = on
+  toggleAmbient?.(on)
+}
 export async function startEffects() {
   document.addEventListener('pointerdown', (e) => {
     if ((e.target as Element).closest('button, [draggable=true]')) {
@@ -168,7 +174,7 @@ export async function startEffects() {
       z: Math.random(),
     }))
     burst = (x, y, k) => {
-      if (!settings.flash) return
+      if (!settings.flash || !ambient) return
       const color = colors[k] || colors.hit
       waves.push({ x, y, kind: k, color, t: 0 })
       waves = waves.slice(-12)
@@ -188,6 +194,15 @@ export async function startEffects() {
       sparks = sparks.slice(-480)
     }
     let update = 0
+    toggleAmbient = (on) => {
+      app.canvas.style.visibility = on ? 'visible' : 'hidden'
+      if (on) app.start()
+      else {
+        app.stop()
+        sparks.length = waves.length = 0
+      }
+    }
+    toggleAmbient(ambient)
     app.ticker.maxFPS = 60
     app.ticker.add((t) => {
       const dt = t.deltaMS / 1000,
@@ -271,4 +286,34 @@ export async function startEffects() {
     console.warn('WebGL effects unavailable', e)
     document.body.classList.add('fallback')
   }
+}
+
+// One bounded impact chord per rendered tick, with optional accent layers.
+export function impactSound(
+  root: number,
+  volume: number,
+  critical: boolean,
+  shatter: boolean,
+  ultimate: boolean,
+) {
+  if (!settings.sound || !volume) return
+  if (!ctx && window.AudioContext) {
+    ctx = new AudioContext()
+    score()
+  }
+  if (!ctx) return
+  const v = (settings.sound * 0.001 * volume) / 100
+  note(root, 0.18, v, 0, 'triangle')
+  note(Math.min(root / 2, 105), 0.32, v * 0.85)
+  note(root * 2.01, 0.24, 0.36 * v, 0.018)
+  if (critical) note(1530, 0.19, v * 0.65, 0.01, 'triangle')
+  if (shatter)
+    for (const [i, f] of [1310, 1840, 2450].entries())
+      note(f, 0.26, v * 0.48, i * 0.032)
+  if (ultimate)
+    for (const [i, n] of [1, 1.5, 2, 3].entries())
+      note(root * n, 0.51, v * 0.45, 0.06 * i, 'triangle')
+}
+export function fxQuality() {
+  return settings?.quality ?? 2
 }

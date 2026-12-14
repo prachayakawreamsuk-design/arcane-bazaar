@@ -1403,8 +1403,8 @@ input[type='range'] {
   stroke-width: 6px;
   stroke-linejoin: round;
 }
-.combat-fx .cast-trails > g {
-  filter: drop-shadow(0 0 5px currentColor);
+.combat-fx .cast-trails > g[data-phase='impact'] {
+  filter: drop-shadow(0 0 3px currentColor);
 }
 .arena .combatant:has(.tip) {
   z-index: 2;
@@ -1414,4 +1414,175 @@ input[type='range'] {
 .arena .tile:hover {
   animation: none;
   transform: none;
+}
+.vfx-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.arena .result-values .accent-value {
+  letter-spacing: 2px;
+}
+.laboratory {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background:
+    radial-gradient(ellipse at 40% 40%, #281f4885, #0d091aec 80%), #08061bbb;
+  color: #ffedcb;
+}
+.laboratory header,
+.laboratory footer,
+.lab-pair,
+.lab-choose {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.laboratory header {
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  right: 2rem;
+  height: 4.5rem;
+}
+.laboratory header h2 {
+  font: 700 2.05rem var(--title);
+  margin: 0;
+}
+.laboratory header span,
+.lab-caption,
+.laboratory small {
+  color: #ceb9a5;
+  font-size: 1rem;
+}
+.laboratory header button {
+  margin-left: auto;
+}
+.lab-stage {
+  position: absolute;
+  top: 7rem;
+  left: 1.4rem;
+  width: 100rem;
+  height: 56.25rem;
+  transform: scale(0.71);
+  transform-origin: top left;
+  border: 2px solid #bd9556;
+  border-radius: 1.7rem;
+  background:
+    linear-gradient(#0b0a1b44, #170f28aa),
+    url('/art/market.webp') center/cover;
+  box-shadow:
+    inset 0 0 7rem #140915,
+    0 0 2rem #000;
+}
+.laboratory aside {
+  position: absolute;
+  right: 1.6rem;
+  top: 7rem;
+  width: 24.7rem;
+  bottom: 1.8rem;
+  background: linear-gradient(150deg, #322239, #161124 60%);
+  padding: 1.2rem 1.45rem;
+  border: 1px solid #ac8051;
+  border-radius: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.laboratory select {
+  background: #1b1427;
+  border: 1px solid #936e49;
+  border-radius: 0.5rem;
+  padding: 0.38rem;
+  min-width: 0;
+  font-size: 1.07rem;
+  flex: 1;
+}
+.lab-choose select {
+  font-size: 1.36rem;
+  text-align: center;
+}
+.lab-choose button {
+  padding: 0.15rem;
+}
+.lab-art {
+  height: 9rem;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: end;
+  border: 1px solid #e2b36c;
+}
+.lab-art b {
+  width: 100%;
+  padding: 0.6rem;
+  background: linear-gradient(transparent, #10091c);
+  text-shadow: 0 1px 4px black;
+  font-size: 1.2rem;
+}
+.laboratory label {
+  text-align: left;
+  display: block;
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+.laboratory output {
+  float: right;
+  color: #ffda87;
+}
+.laboratory input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0;
+  height: 1.15rem;
+  accent-color: #ffca6c;
+  cursor: pointer;
+}
+.laboratory .link {
+  gap: 0.45rem;
+  align-self: center;
+}
+.laboratory footer {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 3rem;
+  width: 67rem;
+  font-variant-numeric: tabular-nums;
+}
+.laboratory footer span {
+  min-width: 4rem;
+}
+.laboratory footer input {
+  flex: 1;
+}
+.game > main.menu:has(.laboratory) {
+  position: relative;
+  inset: auto;
+}
+.game:has(.laboratory) .tools,
+main:has(.laboratory) > .menu,
+.game:has(.laboratory) > .market,
+.game:has(.laboratory) > .shade {
+  display: none;
+}
+.game:has(.arena) .market,
+.arena .tile .picture {
+  animation: none;
+}
+.arena .combat-fx,
+.arena .vfx-surface {
+  contain: strict;
+  will-change: transform;
+}
+.economy + .combat-fx .cast-trails > g[data-phase],
+.arena:has(.economy) .lit-path {
+  filter: none;
+}
+.lab-stage {
+  background-image:
+    linear-gradient(#0c08185e, #100a20c7), url('/art/market.webp');
 }
