@@ -63,3 +63,8 @@ for(const win of [true,false])test('Full daily loop to '+(win?'victory':'defeat'
  assert.equal(r.phase,'end');assert.equal(r.wins,win?10:0);assert.equal(r.hearts,win?5:0)
  assert.equal(s.coins,rewards[r.wins]);assert.equal(s.history.length,1)
 })
+test('A level-up after the fifth event goes straight to night after picking',()=>{
+ const r=begin(1,82);r.period=4;r.xp=4;r.event=5;r.phase='ready'
+ advance(r);assert.equal(r.phase,'skill');chooseSkill(r,r.choices[0])
+ assert.equal(r.phase,'choose');assert.equal(r.period,5)
+})

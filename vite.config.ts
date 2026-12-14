@@ -4,7 +4,7 @@ import {randomUUID,randomInt} from 'node:crypto'
 import {type Snapshot,RULES,simulate,type Duel} from './src/battle'
 import {valid,capacity,fallback} from './src/run'
 import {items,skills} from './src/catalog'
-const filename='.arcane-ghosts.json'
+const filename=process.env.ARCANE_TEST_POOL==='1'?'.arcane-ghosts-test-'+process.pid+'.json':'.arcane-ghosts.json'
 type Entry={owner:string,p:Snapshot}
 function allowed(p:Snapshot){
  return p.version===RULES&&[p.day,p.level,p.hero,p.gold,p.wins,p.seed,p.max,p.time].every(Number.isSafeInteger)
@@ -33,7 +33,7 @@ const match:Connect.NextHandleFunction=async(req,res)=>{
  res.setHeader('Content-Type','application/json');res.end(JSON.stringify(duel))
  }catch{res.statusCode=400;res.end()}
 }
-export default defineConfig({server:{fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.arcane-ghosts*']}},plugins:[{
+export default defineConfig({server:{watch:{ignored:['**/.arcane-ghosts*']},fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.arcane-ghosts*']}},plugins:[{
  name:'arcane-ghosts',
  configureServer(s){s.middlewares.use('/api/duel',match)},
  configurePreviewServer(s){s.middlewares.use('/api/duel',match)}

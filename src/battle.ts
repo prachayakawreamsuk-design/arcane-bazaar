@@ -58,7 +58,7 @@ export function simulate(d:Duel,record=true){
  if(s.chain)raw*=1+s.chain*.5
  if(combo||x.count)a.total.combos++
  x.count=0;x.used++
- const crit=raw>0&&rng()*100<Math.min(100,(weapon&&a.hero===0?25:0)+(s.crit||0)+(a.has(2)?12:0))
+ const crit=raw>0&&rng()*100<Math.min(100,(weapon&&a.hero===0?17:0)+(s.crit||0)+(a.has(2)?12:0))
  const hit=Math.round(raw*(crit?2:1))
  const mult=a.has(3)?1.25:1
  const heal=Math.round(((s.heal||0)+(s.aid||0)*a.slots+hit*(s.leech||0)/100)*mult)

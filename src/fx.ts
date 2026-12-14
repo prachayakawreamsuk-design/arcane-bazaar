@@ -100,7 +100,7 @@ export async function startEffects(){
  app.ticker.add(t=>{
  const dt=t.deltaMS/1000,now=performance.now()/1000
  foil.resources.shine.uniforms.uTime=now
- if(now>update){update=now+.15;glow.clear()
+ if(now>update){app.ticker.maxFPS=[20,30,45,60,60][settings.quality];update=now+.15;glow.clear()
  if(settings.flash&&settings.quality>0)document.querySelectorAll('.foil').forEach(el=>{
  const r=el.getBoundingClientRect()
  glow.roundRect(r.left+4,r.top+4,r.width-8,r.height-8,9).fill(Number((el as HTMLElement).dataset.tint)||0xffdd95)

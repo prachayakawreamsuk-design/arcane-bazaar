@@ -108,7 +108,7 @@ export function options(r:Run){
  const list:number[]=[]
  if(r.period===0)list.push(0)
  while(list.length<3){
- const choices=pool.filter(i=>!list.includes(i)).flatMap(i=>Array([0,1,4,9].includes(i)?3:1).fill(i))
+ const choices=pool.filter(i=>!list.some(j=>events[j][1]===events[i][1])).flatMap(i=>Array([0,1,4,9].includes(i)?3:1).fill(i))
  list.push(choices[Math.floor(rand()*choices.length)])
  }
  return list
@@ -124,7 +124,7 @@ export function chooseSkill(r:Run,i:number){
  if(i>=0)r.skills.push(i)
  else if(i===-1)earn(r,6)
  else r.bonus+=i===-2?30:20
- r.phase='ready';r.choices=[]
+ r.phase='ready';r.choices=[];if(r.event===-1)advance(r)
 }
 export function snapshot(r:Run):Snapshot{
  return {hero:r.hero,day:r.day,wins:r.wins,board:structuredClone(r.board),skills:[...r.skills],gold:r.gold,seed:r.seed,level:r.level,max:maxHp(r),version:RULES,time:Date.now()}
@@ -140,7 +140,7 @@ export function fallback(p:Snapshot,monster?:number):Duel{
  const c=card(id,Math.min(4,Math.floor((p.day-1)*.43+rng())))
  if(pack([...board,c])<=capacity(level))board.push(c)
  }
- const enemy={...p,board,hero:monster?-1:hero,level,gold:15,seed,skills:!monster&&p.day>=4?[2,6+hero]:[],max:monster?(boss?350:150)+70*(p.day-1):270+(p.day-1)*100}
+ const enemy={...p,board,hero:monster?-1:hero,level,gold:15,seed,skills:!monster?[2,6+hero,5,0,10,9].slice(0,Math.floor(p.day/2)):[],max:monster?(boss?350:150)+70*(p.day-1):300+(p.day-1)*135}
  return {player:p,enemy,seed,source:monster?(boss?'Boss':'Hunt'):'Developer ghost',monster}
 }
 export function choose(r:Run,id:number){

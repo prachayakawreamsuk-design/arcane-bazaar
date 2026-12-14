@@ -1,5 +1,5 @@
 export const heroes = [
- {name:'Cassian',role:'Gunsmith',passive:'Weapons have +25% critical chance. A critical doubles direct damage.',start:[24,25,0,10],color:'#ff804b'},
+ {name:'Cassian',role:'Gunsmith',passive:'Weapons have +17% critical chance. A critical doubles direct damage.',start:[24,25,0,10],color:'#ff804b'},
  {name:'Lyra',role:'Archmage',passive:'Every third Magic cast deals 22 extra damage.',start:[27,7,29,4],color:'#ce94ff'},
  {name:'Orin',role:'Chronomancer',passive:'All active items recover 12% faster.',start:[30,3,32,2],color:'#44f7ce'}
 ]
@@ -38,15 +38,15 @@ const entries:Entry[]=[
 ['Rift Gate',3,5,'Magic',{pierce:56,rush:2}],
 ['Jade Viper',2,3,'Companion',{toxin:3,venom:3}],
 ['Lotus Bloom',1,0,'Relic',{regen:5}],
-['Cinderlock',2,1.5,'Weapon Technology',{hit:25,ammo:3}],
+['Cinderlock',2,1.5,'Weapon Technology',{hit:23,ammo:3}],
 ['Sunshot Rounds',1,3,'Technology',{reload:2,fire:3}],
 ['Brass Falcon',3,3,'Technology Companion Weapon',{hit:27,chain:2,boost:0.5}],
 ['Star Codex',2,2.5,'Magic',{hit:28,swift:0.4}],
 ['Falling Star',3,5,'Magic Fire',{hit:70,arc:9,fire:6}],
 ['Violet Wand',1,2,'Magic',{hit:11,edge:2}],
-['Sands of Time',2,3,'Magic',{hit:34,charge:0.6}],
+['Sands of Time',2,3,'Magic',{hit:39,charge:0.6}],
 ['Epoch Dial',3,4,'Technology',{hit:49,slow:1,rush:1.5}],
-['Emerald Loop',1,2,'Relic',{hit:8,echo:2}],
+['Emerald Loop',1,2,'Relic',{hit:14,echo:3}],
 ['Ashen Halo',2,3,'Fire',{fire:8,revive:20}],
 ['Stormspire',3,3.5,'Magic Technology',{hit:45,tech:20,chain:1}],
 ['Aeon Wyrm',3,3,'Companion Magic',{hit:50,ice:1,charge:1}],
