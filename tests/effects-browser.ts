@@ -86,6 +86,27 @@ try {
     await page.waitForSelector('.side0 [data-remaining]', { state: 'attached' })
     assert.deepEqual(await times(), [46, 37])
     await shot('1-cast')
+    // Resize with two active timers, then check the actual enemy contact point.
+    await page.setViewportSize({ width: 960, height: 720 })
+    const delta = await page
+      .locator('[data-spell="4"] [data-contact]')
+      .first()
+      .evaluate((el) => {
+        const target = Number(el.parentElement!.getAttribute('data-target'))
+        const rect = document
+          .querySelector('.side1 .tile[data-pos="' + (target - 12) + '"]')!
+          .getBoundingClientRect()
+        const actual = new DOMPoint().matrixTransform(
+          (el as SVGGraphicsElement).getScreenCTM()!,
+        )
+        return Math.hypot(
+          actual.x - rect.left - rect.width / 2,
+          actual.y - rect.top - rect.height / 2,
+        )
+      })
+    assert.ok(delta < 1)
+    assert.deepEqual(await times(), [46, 37])
+    await page.setViewportSize({ width: 1440, height: 810 })
     assert.equal(
       await page.locator('.side0 [data-id="0"] [data-remaining]').count(),
       0,

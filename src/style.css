@@ -1236,12 +1236,11 @@ input[type='range'] {
 .arena .row {
   height: 12rem;
 }
-.struck .life {
+.struck .health {
   animation: shake 0.14s;
 }
 .clock,
-.resolution,
-.floating {
+.resolution {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -1275,25 +1274,12 @@ input[type='range'] {
   gap: 0.6rem;
   z-index: 10;
 }
-.floating strong {
-  position: absolute;
-  font-size: 2.05rem;
-  text-shadow: 0 0.13rem 0.17rem #000;
-  animation: float 0.74s both;
-  pointer-events: none;
-}
-.hurt {
-  color: #ffa887;
-}
-.aid {
-  color: #9cffba;
-}
 .azure {
   --rim: #92e7ff;
   --bevel: linear-gradient(124deg, #1460b0, #a5fcff, #2c79cb, #96f9ff, #145286);
 }
 .still *,
-.steady .struck .life {
+.steady .struck .health {
   animation: none !important;
 }
 .still .tile.active {
@@ -1344,7 +1330,7 @@ input[type='range'] {
   }
 }
 .tile .card-fx,
-.arena .cast-trails {
+.arena .combat-fx {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1394,4 +1380,38 @@ input[type='range'] {
   .cast-trails {
     display: none;
   }
+}
+.arena .clock {
+  left: 8%;
+  padding: 0.28rem 1rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  max-width: 14rem;
+}
+.arena .clock::before {
+  content: 'ELAPSED';
+  display: block;
+  font: bold 0.67rem var(--title);
+  color: #ddbb84;
+  letter-spacing: 0.1rem;
+}
+.result-values {
+  font-weight: 800;
+  font-size: 36px;
+  paint-order: stroke;
+  stroke: #160c23;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.combat-fx .cast-trails > g {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.arena .combatant:has(.tip) {
+  z-index: 2;
+}
+/* Keep the measured combat anchors fixed, including during reveal and hover. */
+.arena .tile,
+.arena .tile:hover {
+  animation: none;
+  transform: none;
 }

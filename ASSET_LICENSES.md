@@ -5,3 +5,5 @@ The market background, three original hero portraits, sixteen encounter and prop
 Cinzel and Alegreya are bundled via Fontsource under the SIL Open Font License 1.1. Lucide icons carry ISC and the included Feather notice. React, React DOM and PixiJS carry MIT notices. See public/licenses for the supplied license texts. Package versions and dependency metadata are in package-lock.json. Review asset rights and notices before commercial release.
 
 The combat glyphs, trajectories and duration tracks are original procedural SVG artwork. The effect sequence in docs is captured from the game.
+
+The spell projectiles, glyphs, shield outlines and impact fragments in CombatFX are procedural SVG drawn for this project. The comparison frames are gameplay captures.

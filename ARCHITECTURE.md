@@ -17,3 +17,9 @@ The file replacement uses a temporary file and rename within one process. Creden
 ### Combat art
 
 The client reads cast signals, successful freeze assignments and 20 Hz target frames via src/CardEffects.tsx. The timer belongs to the source tile and ends when the target thaws. No independent animation clock advances the overlay. Shield, burn and poison are quantities without individual expiry times. The 12 hero skill modifiers are separate from equipped item cards. When adding a card, append its signature at the matching ID in src/signatures.ts and run `npx tsx scripts/effects.ts` to regenerate [the effect index](CARD_EFFECTS.md).
+
+### Combat flights and impact values
+
+The simulation keeps an optional presentation record (impacts) in the same order as the existing signals, including the amount actually blocked, shield removal, the selected enemy position and allies whose ammo or charge changed. It is empty for headless runs without recording. The client derives source and recipient paths once per recorded duel in src/CombatFX.tsx. The visual lead-in uses the precomputed timeline so that contact shares the resolution tick. Start effects, rebirth and reflected hits resolve immediately. Cooldown bars use card progress, elapsed time uses the arena tick, and the clockwise perimeter consumes the target's recorded frozen ticks.
+
+The SVG measures the actual equipped tiles and hero portraits in arena coordinates with ResizeObserver. The largest two flights retain full strength in crowded scenes. Numbers aggregate by recipient and category over the last 13 ticks. The combat log remains the per-event record. The presentation has no authority over combat, and ghost snapshots do not store it.

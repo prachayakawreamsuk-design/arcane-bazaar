@@ -130,6 +130,14 @@ export function simulate(d: Duel, record = true) {
     target: number
     duration: number
   }[] = []
+  // Visual metadata is indexed like log. Never feed presentation back into combat.
+  const impacts: {
+    blocked: number
+    enemy?: number
+    allies: number[]
+    drain: number
+    stripped: number
+  }[] = []
   const frames: Frame[][] = [],
     log: Signal[] = []
   const save = () => {
@@ -161,7 +169,8 @@ export function simulate(d: Duel, record = true) {
     sum.heal += heal
     sum.shield += shield
     sum.byItem[name] = (sum.byItem[name] || 0) + damage + pure
-    if (record)
+    if (record) {
+      impacts.push({ blocked, allies: [], drain: x?.s.drain || 0, stripped: 0 })
       log.push({
         tick,
         side,
@@ -173,6 +182,7 @@ export function simulate(d: Duel, record = true) {
         kind,
         crit,
       })
+    }
   }
   function cast(side: number, x: Unit) {
     const a = fighters[side],
@@ -231,6 +241,8 @@ export function simulate(d: Duel, record = true) {
         (s.coin || 0) * a.gold) *
         mult,
     )
+    const stripped = Math.min(b.shield, s.dispel || 0)
+    let enemy: number | undefined
     b.shield = Math.max(0, b.shield - (s.dispel || 0))
     a.hp -= s.drain || 0
     b.burn += Math.round((s.fire || 0) * (a.has(10) ? 2 : 1))
@@ -241,6 +253,7 @@ export function simulate(d: Duel, record = true) {
       const active = b.cards.filter((y) => y.cd && !y.frozen),
         target = active[Math.floor(rng() * active.length)]
       if (target) {
+        enemy = target.c.pos
         target.frozen = Math.min(60, Math.round((s.ice || 0) * 20))
         if (record && target.frozen)
           freezes.push({
@@ -269,18 +282,26 @@ export function simulate(d: Duel, record = true) {
                   ? 'magic'
                   : 'hit'
     resolve(side, name, hit, s.pierce || 0, heal, shield, kind, crit, x)
+    const impact = record ? impacts.at(-1) : undefined
+    if (impact) {
+      impact.enemy = enemy
+      impact.stripped = stripped
+    }
     if (hit && b.thorns) resolve(1 - side, 'Thorns', b.thorns)
     const others = a.cards.filter((y) => y !== x && y.cd)
     const lucky = s.rush ? others[Math.floor(rng() * others.length)] : null
     for (const y of others) {
+      const ammo = y.ammo,
+        bar = y.bar
       if (y.s.ammo) y.ammo = Math.min(y.s.ammo, y.ammo + (s.reload || 0))
-      if (y.frozen) continue
-      y.bar +=
-        2000 *
-        ((neighbors.includes(y) ? s.charge || 0 : 0) +
-          (y.tags.includes('Magic') ? s.swift || 0 : 0) +
-          (y.tags.includes('Weapon') ? s.boost || 0 : 0) +
-          (lucky === y ? s.rush || 0 : 0))
+      if (!y.frozen)
+        y.bar +=
+          2000 *
+          ((neighbors.includes(y) ? s.charge || 0 : 0) +
+            (y.tags.includes('Magic') ? s.swift || 0 : 0) +
+            (y.tags.includes('Weapon') ? s.boost || 0 : 0) +
+            (lucky === y ? s.rush || 0 : 0))
+      if (y.bar !== bar || y.ammo !== ammo) impact?.allies.push(y.c.pos)
     }
     // Passive responses never recursively publish a use. Charges mature on the next tick.
     for (const y of neighbors) {
@@ -378,6 +399,7 @@ export function simulate(d: Duel, record = true) {
     tick,
     frames,
     freezes,
+    impacts,
     log,
     totals: fighters.map((f) => f.total),
     result: a.hp > 0 && b.hp <= 0 ? 1 : a.hp <= 0 && b.hp > 0 ? -1 : 0,

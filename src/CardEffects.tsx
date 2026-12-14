@@ -75,7 +75,8 @@ export function cuesAt(sim: Simulation, d: Duel, tick: number) {
   return cues
 }
 
-const glyph: Record<keyof typeof motifs, string> = {
+export const glyph: Record<keyof typeof motifs, string> = {
+  rune: 'M0 -20L15 0 0 20 -15 0Z M0 -20V20 M-19 -8L0 3 19 -8',
   slash: 'M-20 17 Q-5 -8 20 -17 Q-1 0 -20 17Z',
   bolt: 'M3 -21 -13 2H-2L-6 21 15 -5H4L11 -21Z',
   ward: 'M0 -18 17 -11 14 6 Q9 15 0 20 Q-9 15 -14 6 L-17 -11Z M-9 -4L0 7 9 -4',
@@ -141,11 +142,20 @@ function position(
   }
 }
 
-function Duration({ cue, w, color }: { cue: Cue; w: number; color: string }) {
+function Duration({
+  cue,
+  w,
+  color,
+  id,
+}: {
+  id: number
+  cue: Cue
+  w: number
+  color: string
+}) {
   const left = cue.remaining!,
     total = cue.total!
-  const sweep = Math.min(3, Math.floor(total / 4))
-  const ratio = cue.age < sweep ? (cue.age + 1) / sweep : left / total
+  const ratio = 1 - left / total
   const pulse = Math.sin(Math.PI * Math.min(1, left / Math.min(7, total * 0.4)))
   // One clockwise perimeter from top center. Interpolate the tip along the
   // same segments as the line so it stays aligned on 1–3 slot cards.
@@ -167,20 +177,34 @@ function Duration({ cue, w, color }: { cue: Cue; w: number; color: string }) {
     .slice(1)
     .map(([a, b], i) => Math.hypot(a - pts[i][0], b - pts[i][1]))
   let rest = ratio * lengths.reduce((a, b) => a + b, 0)
-  const path = [pts[0]]
+  let path = pts
   for (const [i, len] of lengths.entries()) {
-    const f = Math.min(1, rest / len)
-    path.push(pts[i].map((a, j) => a + (pts[i + 1][j] - a) * f))
-    if (rest <= len) break
-    rest -= len
+    if (rest > len) {
+      rest -= len
+      continue
+    }
+    const f = rest / len
+    path = [
+      pts[i].map((a, j) => a + (pts[i + 1][j] - a) * f),
+      ...pts.slice(i + 1),
+    ]
+    break
   }
-  const [cx, cy] = path.at(-1)!
+  const [cx, cy] = path[0]
   return (
     <g data-remaining={left} strokeLinejoin="round" fill="none">
+      {cue.age < 4 && (
+        <polyline
+          points={pts.join(' ')}
+          stroke="white"
+          opacity={0.88 - cue.age * 0.2}
+          strokeWidth="4.6"
+        />
+      )}
       <polyline
         points={pts.join(' ')}
         stroke={color}
-        opacity=".35"
+        opacity=".24"
         strokeWidth="2"
       />
       <polyline
@@ -192,8 +216,25 @@ function Duration({ cue, w, color }: { cue: Cue; w: number; color: string }) {
       <polyline
         points={path.join(' ')}
         stroke={color}
-        strokeWidth="1.9"
+        strokeWidth={cue.age < 3 ? 3 : 1.85}
         className="lit-path"
+      />
+      {[-1, 1].map((sign) => (
+        <path
+          key={sign}
+          transform={`translate(${sign * x} 0) scale(.19)`}
+          d={glyph[signatures[id][0]]}
+          fill="#111528"
+          stroke={color}
+          strokeWidth={4}
+        />
+      ))}
+      <path
+        d="M-6 0L0 -8 6 0 0 8Z"
+        transform={`translate(${cx} ${cy}) scale(${0.82 + pulse * 0.3})`}
+        fill={color}
+        stroke="#152445"
+        strokeWidth="1"
       />
       <circle cx={cx} cy={cy} r={5 + pulse * 2} fill={color} opacity=".48" />
       <circle cx={cx} cy={cy} r={2.3 + pulse} fill="white" />
@@ -222,7 +263,7 @@ export function CardEffects({ card, side }: { card: Card; side: number }) {
       preserveAspectRatio="none"
       style={{ color }}
     >
-      {cue.remaining && <Duration cue={cue} w={w} color={color} />}
+      {cue.remaining && <Duration id={card.id} cue={cue} w={w} color={color} />}
       {cue.release ? (
         <g opacity={1 - cue.age / 5}>
           {[-1, 1].map((j) => (
@@ -298,58 +339,6 @@ export function CardEffects({ card, side }: { card: Card; side: number }) {
             ))}
         </g>
       )}
-    </svg>
-  )
-}
-
-// Coordinates share the arena's 100 x 56.25 rem layout. Keep trails below
-// badges and tooltips, and stop rendering them as soon as the replay ends.
-export function Trails({ duel }: { duel: Duel }) {
-  const cues = useContext(Cues)
-  return (
-    <svg className="cast-trails" viewBox="0 0 100 56.25" aria-hidden="true">
-      {[...cues].flatMap(([key, cue]) => {
-        const side = Math.floor(key / 10)
-        const c = (side ? duel.enemy : duel.player).board.find(
-          (c) => c.pos === key % 10,
-        )!
-        const item = items[c.id]
-        const [, , ticks, hex] = signatures[c.id]
-        if (cue.release || cue.reload || cue.age >= ticks) return []
-        const x = 17 + (c.pos + item.size / 2) * 6.6,
-          y = side ? 14 : 42.25
-        const destinations: number[] = []
-        if (cue.event?.damage) destinations.push(side ? 51 : 5.25)
-        if (cue.event?.heal) destinations.push(side ? 5.25 : 51)
-        const f = cue.age / ticks
-        return destinations.map((end) => {
-          const bend = end > y ? 1 : -1
-          const point = (t: number) => [
-            x + (50 - x) * t + Math.sin(Math.PI * t) * bend * 3,
-            y + (end - y) * t,
-          ]
-          const [cx, cy] = point(f)
-          return (
-            <g
-              key={key + '-' + end}
-              opacity={Math.sin(f * Math.PI) * (cues.size > 3 ? 0.44 : 0.88)}
-            >
-              <polyline
-                points={[
-                  point(Math.max(0, f - 0.19)),
-                  point(Math.max(0, f - 0.09)),
-                  [cx, cy],
-                ].join(' ')}
-                fill="none"
-                stroke={'#' + hex}
-                strokeWidth=".18"
-              />
-              <circle cx={cx} cy={cy} r=".51" fill={'#' + hex} />
-              <circle cx={cx} cy={cy} r=".24" fill="white" />
-            </g>
-          )
-        })
-      })}
     </svg>
   )
 }

@@ -1,8 +1,9 @@
-import { Cues, cuesAt, Trails } from './CardEffects'
+import { Cues, cuesAt } from './CardEffects'
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { FastForward, ScrollText, Pause, Play } from 'lucide-react'
 import { type Duel, simulate, speed } from './battle'
 import { Row, Life, Modal } from './cards'
+import { CombatFX } from './CombatFX'
 import { tone } from './fx'
 export function Arena({
   duel,
@@ -74,34 +75,11 @@ export function Arena({
       <Cues.Provider value={cuesAt(sim, duel, tick)}>
         {side(1)}
         {side(0)}
-        <Trails duel={duel} />
+        <CombatFX duel={duel} sim={sim} tick={tick} />
       </Cues.Provider>
-      <div className="clock">
+      <div className="clock" title="Elapsed battle time">
         {tick >= 1200 ? 'Sudden death · ' : ''}
         {(tick / 20).toFixed(1)}s
-      </div>
-      <div className="floating">
-        {sim.log
-          .filter(
-            (e) =>
-              e.tick <= tick &&
-              e.tick > tick - 14 &&
-              (e.damage || e.heal || e.shield),
-          )
-          .slice(-5)
-          .map((e, i) => (
-            <strong
-              key={e.tick + '-' + e.pos + '-' + e.side + '-' + e.name}
-              className={e.damage ? 'hurt' : 'aid'}
-              style={{
-                top: ((e.damage ? !e.side : e.side) ? -3 : 3) + 'rem',
-                left: -9 + i * 4 + 'rem',
-              }}
-            >
-              {e.damage ? '-' + e.damage : '+' + (e.heal || e.shield)}
-              {e.crit ? '!' : ''}
-            </strong>
-          ))}
       </div>
       <div className="transport">
         <button className="round" title="Combat log" onClick={() => show(true)}>

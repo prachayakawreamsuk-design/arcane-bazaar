@@ -1,6 +1,7 @@
 // Indexed by stable catalog id. A motif, trajectory and animation length (ticks)
 // form the silhouette and rhythm. These lengths never determine status duration.
 export const motifs = {
+  rune: 'อักขระดารา',
   slash: 'คมดาบ',
   bolt: 'สายฟ้าหักมุม',
   ward: 'ตราโล่',
@@ -45,7 +46,7 @@ export const signatures: Design[] = [
   ['shard', 'vortex', 13, '68eeff'],
   ['wing', 'rise', 19, 'ffb847'],
   ['crown', 'lock', 17, 'ffd369'],
-  ['bolt', 'fan', 9, 'c78bff'],
+  ['coil', 'fan', 9, 'c78bff'],
   ['cross', 'pour', 15, 'ffb7c7'],
   ['drop', 'rain', 14, '91ed49'],
   ['fang', 'pour', 10, 'ff577a'],
@@ -65,9 +66,9 @@ export const signatures: Design[] = [
   ['star', 'strike', 7, 'ffb34e'],
   ['flame', 'sides', 11, 'ffac39'],
   ['wing', 'sweep', 12, 'ffcd78'],
-  ['star', 'sides', 14, 'bd83ff'],
+  ['rune', 'sides', 14, 'bd83ff'],
   ['star', 'rain', 15, 'ff98cc'],
-  ['bolt', 'leap', 8, 'd59fff'],
+  ['star', 'twin', 8, 'd59fff'],
   ['clock', 'twin', 14, '61fad7'],
   ['clock', 'orbit', 18, 'ffda80'],
   ['orb', 'vortex', 10, '43ffc1'],
