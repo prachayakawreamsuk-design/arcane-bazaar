@@ -13,3 +13,7 @@ The renderer reads recorded frames. Replays retain initial snapshots and the see
 POST /api/duel accepts a JSON snapshot up to 4 KiB. The middleware checks bounds, hero exclusivity, occupied slots and known skills. A random HTTP-only same-site cookie distinguishes browser profiles. Pool entries have a matching day and ruleset, at most two trophies and three levels apart. Each browser keeps one entry per day, with at most 1,000 entries across the file. The service returns both snapshots, a seed, the opponent source and its own simulated outcome. The browser recomputes the result. Unavailable matches use a deterministic developer build.
 
 The file replacement uses a temporary file and rename within one process. Credentials, ownership of the run and item provenance are outside this local prototype. Never expose Vite as a production game backend. Static dist has no Node middleware.
+
+### Combat art
+
+The client reads cast signals, successful freeze assignments and 20 Hz target frames via src/CardEffects.tsx. The timer belongs to the source tile and ends when the target thaws. No independent animation clock advances the overlay. Shield, burn and poison are quantities without individual expiry times. The 12 hero skill modifiers are separate from equipped item cards. When adding a card, append its signature at the matching ID in src/signatures.ts and run `npx tsx scripts/effects.ts` to regenerate [the effect index](CARD_EFFECTS.md).

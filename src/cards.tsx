@@ -1,3 +1,4 @@
+import { CardEffects } from './CardEffects'
 import {
   useEffect,
   useRef,
@@ -163,6 +164,7 @@ export function Tile({
   c,
   state,
   tick = 0,
+  side = 0,
   action,
   controls,
   zone = 'board',
@@ -171,6 +173,7 @@ export function Tile({
   c: Card
   state?: Frame['cards'][number]
   tick?: number
+  side?: number
   action?: () => void
   controls?: Controls
   zone?: Zone
@@ -233,6 +236,7 @@ export function Tile({
         className="picture"
         style={{ backgroundImage: 'url(' + item.art + ')' }}
       />
+      {state && <CardEffects side={side} card={c} />}
       {n && (
         <b
           className={
@@ -305,6 +309,7 @@ export function Row({
         <Tile
           key={c.pos + '-' + c.id + '-' + c.tier}
           c={c}
+          side={side}
           zone={zone}
           controls={controls}
           state={state?.cards.find((x) => x.pos === c.pos)}

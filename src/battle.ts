@@ -123,6 +123,13 @@ export type Signal = {
 export function simulate(d: Duel, record = true) {
   const fighters = [fighter(d.player), fighter(d.enemy)],
     rng = random(d.seed)
+  const freezes: {
+    tick: number
+    side: number
+    source: number
+    target: number
+    duration: number
+  }[] = []
   const frames: Frame[][] = [],
     log: Signal[] = []
   const save = () => {
@@ -235,6 +242,14 @@ export function simulate(d: Duel, record = true) {
         target = active[Math.floor(rng() * active.length)]
       if (target) {
         target.frozen = Math.min(60, Math.round((s.ice || 0) * 20))
+        if (record && target.frozen)
+          freezes.push({
+            tick,
+            side,
+            source: x.c.pos,
+            target: target.c.pos,
+            duration: target.frozen,
+          })
         target.bar = Math.max(0, target.bar - (s.slow || 0) * 2000)
       }
     }
@@ -362,6 +377,7 @@ export function simulate(d: Duel, record = true) {
   return {
     tick,
     frames,
+    freezes,
     log,
     totals: fighters.map((f) => f.total),
     result: a.hp > 0 && b.hp <= 0 ? 1 : a.hp <= 0 && b.hp > 0 ? -1 : 0,

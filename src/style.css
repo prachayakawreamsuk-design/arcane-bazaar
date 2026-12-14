@@ -1343,3 +1343,55 @@ input[type='range'] {
     transition: none !important;
   }
 }
+.tile .card-fx,
+.arena .cast-trails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.card-fx .lit-path {
+  filter: drop-shadow(0 0 0.21rem currentColor);
+}
+.arena .tile.active {
+  filter: none;
+  transform: none;
+  box-shadow: 0 0 0.52rem var(--metal);
+}
+.arena .tile:hover,
+.arena .tip {
+  z-index: 14;
+}
+.arena .stat,
+.arena .cool,
+.arena .ammo,
+.arena .fill {
+  z-index: 2;
+}
+.arena .fill {
+  bottom: 0.3rem;
+  left: 5%;
+  width: 90%;
+  height: 0.38rem;
+}
+.arena .cool {
+  bottom: 0.85rem;
+}
+.arena .ammo {
+  bottom: 2.45rem;
+}
+.still .cast-motion,
+.still .cast-trails {
+  display: none;
+}
+.still .lit-path {
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cast-motion,
+  .cast-trails {
+    display: none;
+  }
+}

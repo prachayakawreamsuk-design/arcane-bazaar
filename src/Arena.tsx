@@ -1,8 +1,9 @@
+import { Cues, cuesAt, Trails } from './CardEffects'
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { FastForward, ScrollText, Pause, Play } from 'lucide-react'
 import { type Duel, simulate, speed } from './battle'
 import { Row, Life, Modal } from './cards'
-import { signal, tone } from './fx'
+import { tone } from './fx'
 export function Arena({
   duel,
   finish,
@@ -29,7 +30,7 @@ export function Arena({
         base + Math.floor(((performance.now() - start) * rate) / 50),
       )
       for (const e of sim.log)
-        if (e.tick > last.current && e.tick <= n && rate <= 2) signal(e)
+        if (e.tick > last.current && e.tick <= n && rate <= 2) tone(e.kind)
       last.current = n
       set(n)
     }, 40)
@@ -70,8 +71,11 @@ export function Arena({
         {replay ? 'Replay • ' : ''}
         {duel.source} · Day {duel.player.day}
       </div>
-      {side(1)}
-      {side(0)}
+      <Cues.Provider value={cuesAt(sim, duel, tick)}>
+        {side(1)}
+        {side(0)}
+        <Trails duel={duel} />
+      </Cues.Provider>
       <div className="clock">
         {tick >= 1200 ? 'Sudden death · ' : ''}
         {(tick / 20).toFixed(1)}s

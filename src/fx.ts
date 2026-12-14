@@ -1,4 +1,3 @@
-import type { Signal } from './battle'
 import type { Store } from './run'
 type Settings = Store['settings']
 let settings: Settings
@@ -89,20 +88,7 @@ const colors: Record<string, number> = {
   poison: 0x8fff54,
   hit: 0xffcd65,
 }
-export let burst = (_x: number, _y: number, _kind: string, _end?: number) => {}
-export function signal(e: Signal) {
-  const box = document
-    .querySelector('[data-side="' + e.side + '"] [data-pos="' + e.pos + '"]')
-    ?.getBoundingClientRect()
-  if (!box) return
-  burst(
-    box.left + box.width / 2,
-    box.top + box.height / 2,
-    e.kind,
-    e.damage ? (e.side ? innerHeight * 0.83 : innerHeight * 0.17) : undefined,
-  )
-  tone(e.kind)
-}
+export let burst = (_x: number, _y: number, _kind: string) => {}
 export async function startEffects() {
   document.addEventListener('pointerdown', (e) => {
     if ((e.target as Element).closest('button, [draggable=true]')) {
@@ -166,7 +152,6 @@ export async function startEffects() {
       t: number
       life: number
       color: number
-      end?: number
     }
     let sparks: Particle[] = []
     let waves: {
@@ -182,7 +167,7 @@ export async function startEffects() {
       rate: Math.random(),
       z: Math.random(),
     }))
-    burst = (x, y, k, end) => {
+    burst = (x, y, k) => {
       if (!settings.flash) return
       const color = colors[k] || colors.hit
       waves.push({ x, y, kind: k, color, t: 0 })
@@ -200,8 +185,6 @@ export async function startEffects() {
           color,
         })
       }
-      if (end !== undefined)
-        sparks.push({ x, y, v: 0, w: 0, t: 0, life: 0.34, color, end })
       sparks = sparks.slice(-480)
     }
     let update = 0
@@ -270,33 +253,18 @@ export async function startEffects() {
       sparks = sparks.filter((p) => (p.t += dt) < p.life)
       for (const p of sparks) {
         const f = p.t / p.life
-        if (p.end) {
-          const x = p.x + (innerWidth / 2 - p.x) * f,
-            y = p.y + (p.end - p.y) * f
-          for (const radius of [20, 10, 5])
-            dust
-              .circle(x, y, radius)
-              .fill({ color: p.color, alpha: 4 / radius })
-          dust
-            .moveTo(x, y)
-            .lineTo(x - (innerWidth / 2 - p.x) * 0.1, y - (p.end - p.y) * 0.1)
-            .stroke({ color: p.color, width: 4 })
-        } else {
-          p.x += p.v * dt
-          p.y += p.w * dt
-          p.w += 160 * dt
-          dust
-            .circle(p.x, p.y, 6 * (1 - f))
-            .fill({ color: p.color, alpha: 0.3 })
-          dust
-            .moveTo(p.x, p.y)
-            .lineTo(p.x - p.v * 0.035, p.y - p.w * 0.035)
-            .stroke({
-              color: f < 0.3 ? 0xffefa0 : p.color,
-              width: 2,
-              alpha: 1 - f,
-            })
-        }
+        p.x += p.v * dt
+        p.y += p.w * dt
+        p.w += 160 * dt
+        dust.circle(p.x, p.y, 6 * (1 - f)).fill({ color: p.color, alpha: 0.3 })
+        dust
+          .moveTo(p.x, p.y)
+          .lineTo(p.x - p.v * 0.035, p.y - p.w * 0.035)
+          .stroke({
+            color: f < 0.3 ? 0xffefa0 : p.color,
+            width: 2,
+            alpha: 1 - f,
+          })
       }
     })
   } catch (e) {
