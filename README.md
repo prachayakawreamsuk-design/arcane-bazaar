@@ -1,3 +1,40 @@
-# ARCANE BAZAAR
-AAA Web-Based Fantasy Roguelike Auto-Battler
-Developed with Codex and Claude.
+# Arcane Bazaar — The Eternal Market
+
+Build a traveling collection, visit six stalls each day and challenge a ghost at midnight. Choose Cassian, Lyra or Orin. Reach ten victories before five losses or draws.
+
+![Choose a path](docs/board.jpg)
+
+## Play
+
+Use a desktop browser with WebGL and a mouse. Run Node.js 24 with npm in this directory.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. Choose Play, pick a hero, then pick one encounter per period. Click or right-click a card to inspect, sell, upgrade or move it. Drag to a slot, item or stash tab to move or swap. The board fights automatically. The stash stays inactive. Review the combat log with the scroll button. Open Chronicle on the main menu to watch saved battles.
+
+เกมบันทึกอัตโนมัติในเบราว์เซอร์ เลือก Continue เพื่อเล่นต่อ ชนะการดวลตอนเที่ยงคืนให้ครบ 10 ครั้งก่อนเสียหัวใจ 5 ดวง การแพ้หรือเสมอเสีย 1 ดวง การล่ามอนสเตอร์ไม่เสียหัวใจ
+
+## Build and verify
+
+| Command | Result |
+| --- | --- |
+| npm run build | Type check and generate the static site in dist |
+| npm run preview | Inspect the build with the local ghost service |
+| npm run portable | Write a self-contained .artifacts/Arcane-Bazaar.html with developer ghosts |
+| npm test | Unit and run regression tests |
+| npm run browser | Test dist in Chromium with an isolated preview pool and save screenshots |
+| npm run balance | Simulate 3,000 seeded duels |
+| npm run journeys | Play 120 seeded runs using normal actions |
+
+For browser tests set CHROME_BIN to a Chromium executable or install the Playwright browser with `npx playwright install chromium`. The test also detects /usr/bin/chromium.
+
+## Ghosts and saves
+
+Development and preview share the Vite middleware in vite.config.ts. A browser sends its equipped build and run statistics at midnight. The service identifies browsers with a random cookie, matches compatible snapshots and simulates both sides. Use two independent browser profiles on the same server to try it. Static hosting and the standalone edition use labeled developer ghosts when there is no service. Serve dist at the origin root. Keep Vite on a trusted machine. Deployment to a public multiplayer service requires the work in [ROADMAP.md](ROADMAP.md).
+
+Browser saves are local to the origin. Switching ports or clearing site data can make a run unavailable. A locked battle restarts with the same opponent and seed on Continue.
+
+See [project state](PROJECT_STATE.md), [rules](GAME_DESIGN.md), [architecture](ARCHITECTURE.md), [items](ITEM_DATABASE.md) and [test evidence](QA_REPORT.md).
