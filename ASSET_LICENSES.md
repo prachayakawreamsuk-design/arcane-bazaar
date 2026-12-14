@@ -7,3 +7,5 @@ Cinzel and Alegreya are bundled via Fontsource under the SIL Open Font License 1
 The combat glyphs, trajectories and duration tracks are original procedural SVG artwork. The effect sequence in docs is captured from the game.
 
 The spell projectiles, glyphs, shield outlines and impact fragments in CombatFX are procedural SVG drawn for this project. The comparison frames are gameplay captures.
+
+The VFX Laboratory uses original procedural graphics. All eight sprite strips, bloom textures and particle shapes are generated locally. Impact layers use synthesized Web Audio oscillators.

@@ -4,25 +4,36 @@ import { FastForward, ScrollText, Pause, Play } from 'lucide-react'
 import { type Duel, simulate, speed } from './battle'
 import { Row, Life, Modal } from './cards'
 import { CombatFX } from './CombatFX'
+import { loadPresets, type Presets } from './vfx'
 import { tone } from './fx'
 export function Arena({
   duel,
   finish,
   replay = false,
+  preview,
 }: {
   duel: Duel
   finish: () => void
   replay?: boolean
+  preview?: {
+    tick: number
+    speed: number
+    presets: Presets
+    sim: ReturnType<typeof simulate>
+  }
 }) {
-  const sim = useMemo(() => simulate(duel), [duel])
-  const [tick, set] = useState(0),
+  const supplied = preview?.sim
+  const sim = useMemo(() => supplied ?? simulate(duel), [duel, supplied])
+  const presets = useMemo(loadPresets, [])
+  const [current, set] = useState(0),
     [rate, setRate] = useState(1),
     [paused, pause] = useState(false),
     [log, show] = useState(false)
+  const tick = preview?.tick ?? current
   const last = useRef(0),
-    done = tick >= sim.tick
+    done = !preview && tick >= sim.tick
   useEffect(() => {
-    if (paused || log || done) return
+    if (supplied || paused || log || done) return
     const start = performance.now(),
       base = last.current
     const id = setInterval(() => {
@@ -30,16 +41,14 @@ export function Arena({
         sim.tick,
         base + Math.floor(((performance.now() - start) * rate) / 50),
       )
-      for (const e of sim.log)
-        if (e.tick > last.current && e.tick <= n && rate <= 2) tone(e.kind)
       last.current = n
       set(n)
     }, 40)
     return () => clearInterval(id)
-  }, [rate, paused, log, done, sim])
+  }, [rate, paused, log, done, sim, supplied])
   useEffect(() => {
     if (done) tone(sim.result === 1 ? 'victory' : 'defeat')
-  }, [done, sim])
+  }, [done, sim, supplied])
   const side = (i: number) => {
     const p = i ? duel.enemy : duel.player,
       f = sim.frames[tick][i]
@@ -75,41 +84,53 @@ export function Arena({
       <Cues.Provider value={cuesAt(sim, duel, tick)}>
         {side(1)}
         {side(0)}
-        <CombatFX duel={duel} sim={sim} tick={tick} />
+        <CombatFX
+          speed={preview?.speed ?? (paused || log || done ? 0 : rate)}
+          presets={preview?.presets ?? presets}
+          duel={duel}
+          sim={sim}
+          tick={tick}
+        />
       </Cues.Provider>
       <div className="clock" title="Elapsed battle time">
         {tick >= 1200 ? 'Sudden death · ' : ''}
         {(tick / 20).toFixed(1)}s
       </div>
-      <div className="transport">
-        <button className="round" title="Combat log" onClick={() => show(true)}>
-          <ScrollText />
-        </button>
-        {!done && (
-          <>
-            <button
-              className="round"
-              aria-label="Pause or resume"
-              onClick={() => pause(!paused)}
-            >
-              {paused ? <Play /> : <Pause />}
-            </button>
-            <button
-              className="round"
-              onClick={() => setRate(rate === 4 ? 1 : rate * 2)}
-            >
-              {rate}×
-            </button>
-            <button
-              className="round"
-              aria-label="Skip to result"
-              onClick={() => set(sim.tick)}
-            >
-              <FastForward />
-            </button>
-          </>
-        )}
-      </div>
+      {!preview && (
+        <div className="transport">
+          <button
+            className="round"
+            title="Combat log"
+            onClick={() => show(true)}
+          >
+            <ScrollText />
+          </button>
+          {!done && (
+            <>
+              <button
+                className="round"
+                aria-label="Pause or resume"
+                onClick={() => pause(!paused)}
+              >
+                {paused ? <Play /> : <Pause />}
+              </button>
+              <button
+                className="round"
+                onClick={() => setRate(rate === 4 ? 1 : rate * 2)}
+              >
+                {rate}×
+              </button>
+              <button
+                className="round"
+                aria-label="Skip to result"
+                onClick={() => set(sim.tick)}
+              >
+                <FastForward />
+              </button>
+            </>
+          )}
+        </div>
+      )}
       {done && (
         <div className="resolution">
           <h2>

@@ -51,6 +51,7 @@ import {
   trade,
   fuse,
   load,
+  fresh,
   save,
   options,
   choose,
@@ -77,6 +78,7 @@ import {
   type PickCard,
   type Controls,
 } from './cards'
+import { Laboratory } from './Laboratory'
 import { Arena } from './Arena'
 import { config, startEffects, tone } from './fx'
 type Update = (fn: (r: Run, s: Store) => void) => void
@@ -165,6 +167,8 @@ function Menu({
           <ScrollText />
           Chronicle
         </button>
+        <i />
+        <button onClick={() => open('VFX Laboratory')}>✧ VFX Laboratory</button>
         <i />
         <button onClick={() => open('How to play')}>
           <CircleHelp />
@@ -792,7 +796,14 @@ function Wardrobe({
   )
 }
 function App() {
-  const [store, set] = useState(() => load(localStorage)),
+  const [store, set] = useState(() => {
+      try {
+        return load(window.localStorage)
+      } catch {
+        // A sandboxed document can throw before the Storage object exists.
+        return fresh()
+      }
+    }),
     [page, go] = useState('menu'),
     [dialog, open] = useState(''),
     [replay, watch] = useState<Duel>(),
@@ -917,7 +928,8 @@ function App() {
             />
           )
         )}
-        {dialog && (
+        {dialog === 'VFX Laboratory' && <Laboratory close={close} />}
+        {dialog && dialog !== 'VFX Laboratory' && (
           <Modal
             title={dialog}
             close={close}

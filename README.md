@@ -38,3 +38,9 @@ Development and preview share the Vite middleware in vite.config.ts. A browser s
 Browser saves are local to the origin. Switching ports or clearing site data can make a run unavailable. A locked battle restarts with the same opponent and seed on Continue.
 
 See [project state](PROJECT_STATE.md), [rules](GAME_DESIGN.md), [architecture](ARCHITECTURE.md), [items](ITEM_DATABASE.md) and [test evidence](QA_REPORT.md).
+
+## VFX Laboratory
+
+Open **VFX Laboratory** from the main menu. Choose any of the 90 items and a tier. The item in the first lower slot is the subject. The arena loops a simulated duel around its first activation. Choose a passive to change the sandbox loadout, scrub the timeline, or use the speed control to inspect contact. Passive modifiers retain their normal triggers, so an economic bonus has no separate combat cast.
+
+Particles, bloom, distortion and impact volume are stored per item in browser storage and used in subsequent battles. Reset this item restores its defaults. Changes do not update a save or publish a ghost. Reduce flashing and the system reduced-motion preference suppress moving effects. See [the laboratory](docs/vfx-lab.jpg).
