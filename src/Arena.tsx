@@ -132,7 +132,7 @@ export function Arena({
         </div>
       )}
       {done && (
-        <div className="resolution">
+        <div className="resolution" data-outcome={sim.result}>
           <h2>
             {sim.result === 1
               ? 'Victory'

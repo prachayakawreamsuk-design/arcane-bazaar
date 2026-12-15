@@ -18,7 +18,7 @@ import {
   type Presets,
 } from './vfx'
 import { VFXEngine } from './VFXEngine'
-import { setAmbient, impactSound, fxQuality } from './fx'
+import { setAmbient, impactSound, fxQuality, castSound } from './fx'
 const list = (n: number) => Array.from({ length: n }, (_, i) => i)
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
 
@@ -468,6 +468,17 @@ export function CombatFX({
     const last = previous.current
     previous.current = tick
     if (!speed || tick <= last || tick - last > 12) return
+    const cast = flights.find(
+      (f) =>
+        f.start > last && f.start <= tick && f.end > tick && f.weight >= 1.2,
+    )
+    if (cast)
+      castSound(
+        schools[profiles[cast.id].school][2],
+        (presets[cast.id] ?? defaults).volume,
+        !!profiles[cast.id].ultimate,
+        ((cast.end - tick) * 0.05) / speed,
+      )
     const events = sim.log.filter((e) => e.tick > last && e.tick <= tick)
     const e =
       events.find((e) => e.crit) ||
@@ -489,9 +500,13 @@ export function CombatFX({
       !!profile?.ultimate,
     )
   }, [tick, speed, sim, duel, special, presets, flights])
+  // Give the stage to a large live cast before a fading afterimage.
+  const priority = (f: Flight) =>
+    (f.weight + (profiles[f.id].ultimate && f.weight >= 1 ? 0.5 : 0)) *
+    (tick <= f.end ? 1 : Math.max(0, 1 - (tick - f.end) / 9))
   const visible = flights
     .filter((f) => f.start <= tick && f.end + (f.weight > 1.2 ? 12 : 8) > tick)
-    .sort((a, b) => a.weight - b.weight)
+    .sort((a, b) => priority(a) - priority(b))
   useLayoutEffect(() => {
     engine.current?.update({
       tick,

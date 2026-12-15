@@ -2015,3 +2015,185 @@ main:has(.laboratory) > .menu,
       0 0 2rem #ffd26f;
   }
 }
+
+/* Celestial presentation. Combat itself is drawn from the replay clock. */
+.tap-sigil {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  width: 6rem;
+  height: 6rem;
+  margin: -3rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0.7rem currentColor,
+    inset 0 0 0.55rem currentColor;
+  background: radial-gradient(ellipse, currentColor, transparent);
+  color: #ffbc50;
+  animation: tap-seal 0.5s ease-out forwards;
+}
+.tap-sigil.magic {
+  color: #eda2ff;
+}
+.tap-sigil.time {
+  color: #58e8ff;
+}
+.tap-sigil::before,
+.tap-sigil::after,
+.circle-rune:before,
+.circle-rune:after {
+  content: '';
+  position: absolute;
+  inset: 13%;
+  border: 1px solid currentColor;
+  box-shadow: 0 0 0.45rem currentColor;
+  transform: rotate(45deg);
+}
+.tap-sigil::after,
+.circle-rune:after {
+  transform: rotate(0);
+}
+@keyframes tap-seal {
+  from {
+    opacity: 0;
+    transform: scale(0.15) rotate(-55deg);
+  }
+  18% {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4) rotate(45deg);
+  }
+}
+.title::before,
+.resolution::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 48rem;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 49%;
+  margin: -24rem;
+  background: repeating-conic-gradient(
+    from 20deg,
+    #ffce712e 0deg,
+    transparent 5deg,
+    transparent 12deg
+  );
+  mask-image: radial-gradient(circle, #000 8%, transparent 70%);
+}
+.resolution {
+  isolation: isolate;
+  --award: #ffc54c;
+}
+.resolution[data-outcome='-1'] {
+  --award: #eb6279;
+}
+.resolution[data-outcome='0'] {
+  --award: #87c7ff;
+}
+.resolution h2 {
+  color: #fff1c0;
+  text-shadow:
+    0 0.2rem 0.2rem #170719,
+    0 0 1.5rem var(--award);
+}
+.resolution::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 30% 0 35%;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      var(--award) 16%,
+      transparent 36%,
+      transparent 64%,
+      var(--award) 84%,
+      transparent
+    )
+    center/100% 0.12rem no-repeat;
+  filter: drop-shadow(0 0 0.32rem var(--award));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game:not(.still) .title::before,
+  .game:not(.still) .resolution::before {
+    animation: solar-rays 55s linear infinite;
+  }
+  .game:not(.still) .resolution h2 {
+    animation: award 0.62s ease-out both;
+  }
+  .game:not(.still) .play .primary.big {
+    animation: gold-pulse 3.2s ease-in-out infinite alternate;
+  }
+  .game:not(.still) :is(.hero, .event):is(:hover, :focus-visible) > img {
+    transform: scale(1.085);
+    filter: saturate(1.23) brightness(1.12);
+  }
+  .game:not(.still) :is(.hero, .event) > img {
+    transition:
+      transform 0.48s ease-out,
+      filter 0.35s;
+  }
+  .game:not(.still) .reveal:not(.calm) .vista::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
+    background: radial-gradient(
+      ellipse at 50% 38%,
+      white,
+      transparent 10%,
+      var(--a) 22%,
+      transparent 53%
+    );
+    animation: reveal-flare var(--d) both;
+  }
+}
+@keyframes solar-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gold-pulse {
+  from {
+    filter: brightness(0.98);
+  }
+  to {
+    filter: brightness(1.22) saturate(1.13);
+  }
+}
+@keyframes award {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+    letter-spacing: 0.4rem;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    letter-spacing: normal;
+  }
+}
+@keyframes reveal-flare {
+  0%,
+  22%,
+  47%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  29% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+  46% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}

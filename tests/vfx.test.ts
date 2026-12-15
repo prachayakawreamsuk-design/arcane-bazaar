@@ -51,3 +51,22 @@ test('adaptive pool trims under load, recovers and stays capped', () => {
   for (let i = 0; i < 300; i++) b.sample(16.6, 32)
   assert.equal(b.limit, 32)
 })
+
+import { envelope } from '../src/Celestial'
+test('Celestial charge, impact and fade follow the real replay clock across all cards', () => {
+  for (const { id } of items) {
+    const { flight: f } = experiment(id, 4)
+    assert.ok(f)
+    if (f.start < f.end) {
+      assert.equal(envelope(f, f.start).progress, 0)
+      assert.ok(envelope(f, f.end - 0.001).progress < 1)
+    }
+    assert.equal(envelope(f, f.end).progress, 1)
+    assert.equal(envelope(f, f.end).decay, 1)
+    assert.equal(envelope(f, f.end + 12).decay, 0)
+    const middle = (f.start + f.end) / 2
+    const original = envelope(f, middle)
+    envelope(f, f.end + 7)
+    assert.deepEqual(envelope(f, middle), original)
+  }
+})
