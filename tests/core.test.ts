@@ -1,3 +1,4 @@
+import { finishIntro } from '../src/run'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
@@ -88,11 +89,12 @@ test('Save recovery, locked daily snapshot and PvE', () => {
     } as unknown as Storage
   const s = fresh(),
     r = (s.run = begin(1, 0))
-  while (!options(r).includes(1)) r.seed++
+  r.period = 2
   choose(r, 1)
   save(storage, s)
   memory.set('arcane-market-v1', '!')
   assert.deepEqual(load(storage), s)
+  finishIntro(s)
   resolveBattle(s)
   assert.equal(r.wins, 0)
   assert.equal(r.hearts, 5)
@@ -115,11 +117,17 @@ for (const win of [true, false])
           periods++
           break
         }
+        case 'intro':
+          finishIntro(s)
+          break
+        case 'battle':
+          resolveBattle(s)
+          break
         case 'skill':
           chooseSkill(r, r.choices[0])
           break
         case 'duel': {
-          assert.equal(periods, 6 * r.day)
+          assert.equal(periods, 5 * r.day)
           r.duel = fallback(snapshot(r))
           r.phase = 'battle'
           const { player, enemy } = r.duel
@@ -154,6 +162,6 @@ test('A level-up after the fifth event goes straight to night after picking', ()
   advance(r)
   assert.equal(r.phase, 'skill')
   chooseSkill(r, r.choices[0])
-  assert.equal(r.phase, 'choose')
+  assert.equal(r.phase, 'duel')
   assert.equal(r.period, 5)
 })

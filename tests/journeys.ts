@@ -1,3 +1,4 @@
+import { finishIntro } from '../src/run'
 import {
   begin,
   fresh,
@@ -56,6 +57,9 @@ for (let seed = 1; seed <= 120; seed++) {
         r.phase = 'battle'
         break
       }
+      case 'intro':
+        finishIntro(s)
+        break
       case 'battle':
         resolveBattle(s)
         break

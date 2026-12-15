@@ -48,7 +48,7 @@ try {
       assert.equal(await page.locator('.catalogItem').count(), 1)
     }
     if (title === 'Settings') {
-      await page.locator('select').selectOption('0')
+      await page.getByLabel('Effects quality').selectOption('0')
     }
     await label('Close')
   }
@@ -137,6 +137,7 @@ try {
       continue
     }
     if (r.phase === 'choose') {
+      if (r.period === 2) await shot('noon')
       assert.equal(await page.locator('.event').count(), 3)
       const idx = options(r).findIndex((i) => ![1, 8, 10].includes(i))
       await page
@@ -145,13 +146,15 @@ try {
         .click()
       choices++
       if (await page.locator('.modal').count()) await label('Close')
+    } else if (r.phase === 'intro') {
+      await label('Skip intro')
     } else if (r.phase === 'battle') {
       await label('Skip to result')
       await label('View results')
     } else if (r.phase === 'result') await click('.summary .primary')
     else await click('.encounters .primary')
   }
-  assert.equal(choices, 6)
+  assert.equal(choices, 5)
   await label('Fight ghost')
   await page.waitForSelector('.arena')
   const lock = await read()
@@ -191,7 +194,7 @@ try {
   assert.equal(bad.status(), 400)
   await second.close()
   console.log(
-    'Six choices, locked PvP, replay, two ghost sessions, validation passed',
+    'Five choices plus Night, locked PvP, replay, two ghost sessions, validation passed',
   )
   for (const [width, height] of [
     [1920, 1080],

@@ -1,4 +1,11 @@
 import {
+  candidates,
+  huntEvents,
+  encounter,
+  spoils,
+  monsterById,
+} from './monsters.ts'
+import {
   card,
   type Card,
   heroes,
@@ -30,12 +37,14 @@ export const events = [
   ['Arcane Fair', 3, 'Shop magic'],
   ['Mirror Pool', 5, 'Duplicate an item'],
   ['Hero’s Cache', 12, 'Free signature item'],
+  ['Monster Hunt', 1, 'Normal'],
 ] as const
 export type Run = {
   hero: number
   seed: number
   day: number
   period: number
+  huntedDay?: number
   gold: number
   hearts: number
   wins: number
@@ -49,6 +58,7 @@ export type Run = {
     | 'choose'
     | 'shop'
     | 'ready'
+    | 'intro'
     | 'battle'
     | 'result'
     | 'skill'
@@ -69,9 +79,11 @@ export type Store = {
   history: { wins: number; hero: number; seed: number }[]
   replays: Duel[]
   seen: number[]
+  seenMonsters?: number[]
   chests: string[]
   skin: number
   settings: {
+    intro?: string
     music: number
     sound: number
     quality: number
@@ -99,12 +111,25 @@ export function load(storage: Storage): Store {
         Array.isArray(v.replays) &&
         Array.isArray(v.seen) &&
         (!v.run || (Array.isArray(v.run.board) && heroes[v.run.hero]))
-      )
+      ) {
+        if (v.run?.period >= 5 && v.run.phase === 'choose') v.run.phase = 'duel'
+        if (v.run?.period === 6) v.run.period = 5
+        if (
+          v.run &&
+          v.replays.some(
+            (d: Duel) =>
+              d.monster &&
+              d.player.seed === v.run.seed &&
+              d.player.day === v.run.day,
+          )
+        )
+          v.run.huntedDay = v.run.day
         return {
           ...fresh(),
           ...v,
           settings: { ...fresh().settings, ...v.settings },
         }
+      }
     } catch {
       /* Try the previous complete save. */
     }
@@ -171,7 +196,7 @@ export function valid(cards: Card[], limit: number) {
   return true
 }
 function mutable(r: Run) {
-  return !['battle', 'result', 'end'].includes(r.phase)
+  return !['intro', 'battle', 'result', 'end'].includes(r.phase)
 }
 function place(r: Run, c: Card, zones: Zone[] = ['board', 'stash']) {
   for (const z of zones) {
@@ -287,13 +312,15 @@ function sample<T>(pool: T[], n: number, rand: () => number) {
   return result
 }
 export function options(r: Run) {
+  if (r.period >= 5) return []
+  if (r.period === 2 && r.huntedDay !== r.day) return [...huntEvents]
   const rand = stream(r, 7919)
   const pool = events
     .map((_, i) => i)
     .filter(
       (i) =>
         !(
-          (i === 8 && r.day < 2) ||
+          huntEvents.includes(i) ||
           (i === 12 && r.gold < 3) ||
           (i === 13 && r.gold < 8) ||
           (i === 7 && r.level < 2) ||
@@ -418,12 +445,11 @@ export function choose(r: Run, id: number) {
   }
   if (id === 4) r.phase = 'shop'
   if (id === 15) r.phase = 'copy'
-  if (id === 1 || id === 8) {
-    r.duel = fallback(
-      snapshot(r),
-      id === 8 ? 8 : [1, 9, 10, 11][Math.floor(rng() * 4)],
-    )
-    r.phase = 'battle'
+  if (huntEvents.includes(id)) {
+    const monster = candidates(r.seed, r.day)[huntEvents.indexOf(id)]
+    r.duel = encounter(snapshot(r), monster.id)
+    r.huntedDay = r.day
+    r.phase = 'intro'
   }
   if (id === 6) study(r)
   if (id === 3) r.xp += 2
@@ -436,6 +462,14 @@ export function choose(r: Run, id: number) {
     r.message = won ? 'You won 7 gold' : 'You lost 3 gold'
   }
   if (id === 13) earn(r, Math.min(8, Math.floor(r.gold / 4)))
+}
+export function finishIntro(store: Store) {
+  const r = store.run
+  if (r?.phase !== 'intro' || !r.duel?.monster) return
+  store.seenMonsters = [
+    ...new Set([...(store.seenMonsters || []), r.duel.monster]),
+  ]
+  r.phase = 'battle'
 }
 export function advance(r: Run) {
   if (!['ready', 'shop', 'copy'].includes(r.phase)) return
@@ -453,7 +487,7 @@ export function advance(r: Run) {
     return
   }
   if (r.level === 15) r.xp = 0
-  r.phase = r.period === 6 ? 'duel' : 'choose'
+  r.phase = r.period >= 5 ? 'duel' : 'choose'
 }
 export function resolveBattle(store: Store) {
   const r = store.run
@@ -467,8 +501,23 @@ export function resolveBattle(store: Store) {
   r.phase = 'result'
   if (d.monster) {
     if (result === 1) {
-      earn(r, d.monster === 8 ? 10 : 6)
-      r.xp += d.monster === 8 ? 2 : 1
+      if (monsterById(d.monster)) {
+        const { gold, xp, loot } = spoils(d)
+        earn(r, gold)
+        r.xp += xp
+        r.message = '+' + gold + ' gold · +' + xp + ' XP'
+        if (loot) {
+          if (place(r, loot, ['stash', 'board']))
+            r.message += ' · ' + items[loot.id].name
+          else {
+            earn(r, 4)
+            r.message += ' · Full inventory +4 gold'
+          }
+        }
+      } else {
+        earn(r, d.monster === 8 ? 10 : 6)
+        r.xp += d.monster === 8 ? 2 : 1
+      }
     }
   } else if (result === 1) r.wins++
   else r.hearts--

@@ -1,3 +1,6 @@
+import { Bestiary, Intro, Hunt } from './Hunt'
+import { finishIntro } from './run'
+import { monsterById } from './monsters'
 import { useState, useEffect, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -158,6 +161,11 @@ function Menu({
         )}
       </div>
       <nav>
+        <button onClick={() => open('Bestiary')}>
+          <Swords />
+          Bestiary
+        </button>
+        <i />
         <button onClick={() => open('Collection')}>
           <BookOpen />
           Collection
@@ -229,15 +237,14 @@ function Result({ r, update }: { r: Run; update: Update }) {
   return (
     <div className="summary frame">
       <small>
-        {d.source} · Day {r.day}
+        {(d.monster && monsterById(d.monster)?.name) || d.source} · Day {r.day}
       </small>
       <h2>{win ? 'Victory' : r.outcome === 0 ? 'Draw' : 'Defeat'}</h2>
       <p>
         {d.monster
           ? win
-            ? d.monster === 8
-              ? '+10 gold · +2 XP'
-              : '+6 gold · +1 XP'
+            ? r.message ||
+              (d.monster === 8 ? '+10 gold · +2 XP' : '+6 gold · +1 XP')
             : 'No bounty this time'
           : win
             ? '+1 Trophy'
@@ -288,7 +295,11 @@ function Board({
   open,
   exit,
   notify,
+  introMode,
+  seen,
 }: {
+  introMode?: string
+  seen?: boolean
   r: Run
   update: Update
   open: (m: string) => void
@@ -351,6 +362,15 @@ function Board({
     })
     wait(false)
   }
+  if (phase === 'intro')
+    return (
+      <Intro
+        duel={r.duel!}
+        finish={() => update((_, s) => finishIntro(s))}
+        mode={introMode}
+        seen={seen}
+      />
+    )
   if (phase === 'battle')
     return (
       <Arena duel={r.duel!} finish={() => update((_, s) => resolveBattle(s))} />
@@ -399,6 +419,10 @@ function Board({
         <div className="badge">Day {r.day}</div>
       </div>
       <div className="timeline">
+        <b
+          className="dial"
+          style={{ transform: 'rotate(' + r.period * 60 + 'deg)' }}
+        />
         {times.map((name, i) => {
           const Icon = i < r.period ? Check : icons[i]
           return (
@@ -414,30 +438,34 @@ function Board({
         })}
       </div>
       <div className="encounters">
-        {phase === 'choose' && (
-          <>
-            <h2>Choose your path</h2>
-            <div className="choices">
-              {options(r).map((i) => (
-                <button
-                  className="event foil"
-                  key={r.period + '-' + i}
-                  onClick={() => eventChoice(i)}
-                >
-                  <img src={art('e' + events[i][1])} />
-                  <div>
-                    <strong>{events[i][0]}</strong>
-                    <p>{events[i][2]}</p>
-                  </div>
-                  <i />
-                </button>
-              ))}
-            </div>
-          </>
+        {phase === 'choose' && r.period === 2 && r.huntedDay !== r.day ? (
+          <Hunt r={r} pick={eventChoice} />
+        ) : (
+          phase === 'choose' && (
+            <>
+              <h2>Choose your path</h2>
+              <div className="choices">
+                {options(r).map((i) => (
+                  <button
+                    className="event foil"
+                    key={r.period + '-' + i}
+                    onClick={() => eventChoice(i)}
+                  >
+                    <img src={art('e' + events[i][1])} />
+                    <div>
+                      <strong>{events[i][0]}</strong>
+                      <p>{events[i][2]}</p>
+                    </div>
+                    <i />
+                  </button>
+                ))}
+              </div>
+            </>
+          )
         )}
         {phase === 'skill' && (
           <>
-            <h2>
+            <h2 className={id === 6 ? '' : 'ascend'}>
               {id === 6 ? 'Owl Archives' : 'Level ' + r.level} · Choose a skill
             </h2>
             <div className="choices">
@@ -471,7 +499,7 @@ function Board({
         )}
         {phase === 'duel' && (
           <>
-            <h2>Midnight duel</h2>
+            <h2>Night duel</h2>
             <p>Arrange your items before locking the board.</p>
             <div className="duelArt">
               <Swords />
@@ -834,7 +862,7 @@ function App() {
     set(next)
   }
   const active = page === 'game' && r,
-    combat = replay || (active && r.phase === 'battle')
+    combat = replay || (active && (r.phase === 'battle' || r.phase === 'intro'))
   config(
     mute ? { ...settings, music: 0, sound: 0 } : settings,
     combat ? 'battle' : active ? r.phase : 'menu',
@@ -924,6 +952,8 @@ function App() {
               update={update}
               open={open}
               exit={home}
+              introMode={settings.intro}
+              seen={store.seenMonsters?.includes(r.duel?.monster ?? -1)}
               notify={notify}
             />
           )
@@ -933,8 +963,9 @@ function App() {
           <Modal
             title={dialog}
             close={close}
-            wide={['Collection', 'Chronicle'].includes(dialog)}
+            wide={['Collection', 'Chronicle', 'Bestiary'].includes(dialog)}
           >
+            {dialog === 'Bestiary' && <Bestiary />}
             {dialog === 'New run' && (
               <>
                 <p>Choosing another hero replaces your saved run.</p>
@@ -979,6 +1010,22 @@ function App() {
             )}
             {dialog === 'Settings' && (
               <div className="settings">
+                <label>
+                  Monster intro
+                  <select
+                    value={settings.intro ?? 'full'}
+                    onChange={(e) =>
+                      update((_, s) => {
+                        s.settings.intro = e.target.value
+                      })
+                    }
+                  >
+                    <option value="full">Cinematic</option>
+                    <option value="fast">Fast</option>
+                    <option value="reduce">Reduced motion</option>
+                    <option value="seen">Skip previously seen</option>
+                  </select>
+                </label>
                 {(['music', 'sound'] as const).map((k) => (
                   <label key={k}>
                     {k === 'music' ? 'Music' : 'Effects'}{' '}
@@ -1116,9 +1163,9 @@ function App() {
                 <h3>Win the market</h3>
                 <p>
                   Collect 10 trophies before losing all 5 hearts. Each day,
-                  choose one path in each of six periods. At midnight, a ghost
-                  victory grants a trophy. A loss or draw costs one heart. Hunts
-                  never cost hearts.
+                  choose a path, hunt one monster at noon and prepare for night.
+                  At 21:00 a ghost victory grants a trophy. A loss or draw costs
+                  one heart. Hunts never cost hearts.
                 </p>
                 <h3>Prepare your board</h3>
                 <p>
