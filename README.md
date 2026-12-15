@@ -50,3 +50,9 @@ See [project state](PROJECT_STATE.md), [rules](GAME_DESIGN.md), [architecture](A
 Open **VFX Laboratory** from the main menu. Choose any of the 90 items and a tier. The item in the first lower slot is the subject. The arena loops a simulated duel around its first activation. Choose a passive to change the sandbox loadout, scrub the timeline, or use the speed control to inspect contact. Passive modifiers retain their normal triggers, so an economic bonus has no separate combat cast.
 
 Particles, bloom, distortion and impact volume are stored per item in browser storage and used in subsequent battles. Reset this item restores its defaults. Changes do not update a save or publish a ghost. Reduce flashing and the system reduced-motion preference suppress moving effects. See [the laboratory](docs/vfx-lab.jpg).
+
+## Celestial VFX
+
+Open **VFX Laboratory** on the home screen, pick a card and drag Replay position. Try Star Codex for runes, Stormspire for branching lightning, Sunbird for fire wings and Evergreen Rift for a collapsing portal. Density, bloom, warp and volume are stored per item in this browser. Settings includes reduced flashing. See [the art direction](VFX_PROMPT.md).
+
+![Celestial spells from the VFX Laboratory](docs/celestial.jpg)

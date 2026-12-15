@@ -1,3 +1,4 @@
+import { celestial, gate } from './Celestial'
 import {
   schools,
   profiles,
@@ -271,6 +272,23 @@ export class VFXEngine {
         }
       }
     }
+    const lead = s.flights.at(-1)
+    if (lead) {
+      const from = s.points[key(lead.side, lead.pos)],
+        to = s.points[key(lead.target, lead.dest)]
+      const tuning = s.presets[lead.id] ?? defaults
+      if (from && to)
+        gate(
+          c,
+          lead,
+          from,
+          to,
+          tick,
+          tuning.bloom / 100,
+          tuning.density / 100,
+          this.limit > 32,
+        )
+    }
     for (let k = s.flights.length - 1; k >= 0; k--) {
       const f = s.flights[k],
         from = s.points[key(f.side, f.pos)],
@@ -291,7 +309,21 @@ export class VFXEngine {
       )
       const head = age >= 0 ? to : position(f, from, to, p)
       const main = k >= s.flights.length - 2
-      const fade = age < 0 ? 1 : Math.max(0, 1 - age / 8)
+      if (main)
+        celestial(
+          c,
+          f,
+          from,
+          to,
+          tick,
+          school,
+          k === s.flights.length - 1,
+          this.limit > 32,
+          settings.bloom / 100,
+          settings.density / 100,
+        )
+      const fade =
+        age < 0 ? 1 : Math.max(0, 1 - age / (f.weight > 1.2 ? 12 : 8))
       const r = (main ? 1 : 0.52) * f.weight * (age < 0 ? 30 : 54 * fade)
       if (r < 1) continue
       if (profile.ultimate && main) this.finisher(f.id, head, tick, r, color)
@@ -351,6 +383,7 @@ export class VFXEngine {
       }
     }
     this.canvas.dataset.particles = String(used)
+    this.canvas.dataset.spells = String(Math.min(2, s.flights.length))
     this.canvas.dataset.budget = String(this.limit)
     if (
       s.speed > 0 &&

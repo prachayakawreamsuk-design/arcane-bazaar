@@ -99,7 +99,25 @@ export async function startEffects() {
   document.addEventListener('pointerdown', (e) => {
     if ((e.target as Element).closest('button, [draggable=true]')) {
       tone('tap')
-      burst(e.clientX, e.clientY, 'fire')
+      const target = (e.target as Element).closest('button, [draggable=true]')!
+      const spell = target.matches('.hero,.event,.tile')
+        ? 'magic'
+        : target.matches('.round,.minor')
+          ? 'time'
+          : 'fire'
+      if (
+        !settings.flash ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      )
+        return
+      burst(e.clientX, e.clientY, spell)
+      // A lightweight response also works if WebGL failed to initialize.
+      const pulse = document.createElement('span')
+      pulse.className = 'tap-sigil ' + spell
+      pulse.style.left = e.clientX + 'px'
+      pulse.style.top = e.clientY + 'px'
+      document.body.append(pulse)
+      setTimeout(() => pulse.remove(), 540)
     }
   })
   try {
@@ -343,4 +361,28 @@ export function monsterVoice(index: number, short: boolean) {
     osc.start(t)
     osc.stop(t + length)
   }
+}
+
+export function castSound(
+  root: number,
+  volume: number,
+  ultimate: boolean,
+  duration: number,
+) {
+  if (!ctx || !settings.sound || !volume || duration < 0.1) return
+  const t = ctx.currentTime,
+    len = Math.min(duration, 0.36)
+  const v = (settings.sound * 0.00034 * volume) / 100
+  const sweep = ctx.createOscillator(),
+    amp = ctx.createGain()
+  sweep.type = 'triangle'
+  sweep.frequency.setValueAtTime(root * 0.42, t)
+  sweep.frequency.exponentialRampToValueAtTime(root * 1.6, t + len)
+  amp.gain.setValueAtTime(0.00001, t)
+  amp.gain.exponentialRampToValueAtTime(v, t + len * 0.63)
+  amp.gain.exponentialRampToValueAtTime(0.00001, t + len)
+  sweep.connect(amp).connect(ctx.destination)
+  sweep.start(t)
+  sweep.stop(t + len)
+  if (ultimate) note(55, 0.31, v * 1.6, 0, 'sine')
 }
