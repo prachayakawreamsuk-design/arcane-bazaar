@@ -1,0 +1,516 @@
+{
+  "rules": 1,
+  "data": [
+    {
+      "id": 100,
+      "index": 0,
+      "name": "Ember Slime",
+      "element": "Fire",
+      "title": "Cinder splash",
+      "build": [
+        19,
+        38
+      ],
+      "skills": [
+        10
+      ],
+      "counter": "Cleanse burn",
+      "rank": 0
+    },
+    {
+      "id": 101,
+      "index": 1,
+      "name": "Sand Beetle",
+      "element": "Earth",
+      "title": "Shell charge",
+      "build": [
+        43,
+        13
+      ],
+      "skills": [
+        3
+      ],
+      "counter": "Pierce armor",
+      "rank": 0
+    },
+    {
+      "id": 102,
+      "index": 2,
+      "name": "Forest Spider",
+      "element": "Venom",
+      "title": "Silk trap",
+      "build": [
+        9,
+        10
+      ],
+      "skills": [
+        11
+      ],
+      "counter": "Cleanse poison",
+      "rank": 0
+    },
+    {
+      "id": 103,
+      "index": 3,
+      "name": "Crystal Bat",
+      "element": "Arcane",
+      "title": "Cave echo",
+      "build": [
+        32,
+        7
+      ],
+      "skills": [
+        2
+      ],
+      "counter": "Freeze the loop",
+      "rank": 0
+    },
+    {
+      "id": 104,
+      "index": 4,
+      "name": "Wild Boar",
+      "element": "Earth",
+      "title": "Tusk rush",
+      "build": [
+        20,
+        13
+      ],
+      "skills": [
+        5
+      ],
+      "counter": "Build shield",
+      "rank": 0
+    },
+    {
+      "id": 105,
+      "index": 5,
+      "name": "Goblin Scout",
+      "element": "Metal",
+      "title": "Quick shot",
+      "build": [
+        24,
+        25
+      ],
+      "skills": [
+        8
+      ],
+      "counter": "Block the volley",
+      "rank": 0
+    },
+    {
+      "id": 106,
+      "index": 6,
+      "name": "Poison Mushroom",
+      "element": "Venom",
+      "title": "Toxic cap",
+      "build": [
+        83,
+        23
+      ],
+      "skills": [
+        11
+      ],
+      "counter": "Race the spores",
+      "rank": 0
+    },
+    {
+      "id": 107,
+      "index": 7,
+      "name": "Dust Scorpion",
+      "element": "Venom",
+      "title": "Sand sting",
+      "build": [
+        41,
+        10
+      ],
+      "skills": [
+        2
+      ],
+      "counter": "Cleanse poison",
+      "rank": 0
+    },
+    {
+      "id": 108,
+      "index": 8,
+      "name": "Frost Rat",
+      "element": "Ice",
+      "title": "Cold snap",
+      "build": [
+        71,
+        15
+      ],
+      "skills": [
+        5
+      ],
+      "counter": "Use passives",
+      "rank": 0
+    },
+    {
+      "id": 109,
+      "index": 9,
+      "name": "Cursed Puppet",
+      "element": "Shadow",
+      "title": "String pull",
+      "build": [
+        54,
+        44
+      ],
+      "skills": [
+        8
+      ],
+      "counter": "Exploit self drain",
+      "rank": 0
+    },
+    {
+      "id": 110,
+      "index": 10,
+      "name": "Thunder Wolf",
+      "element": "Storm",
+      "title": "Thunder hunt",
+      "build": [
+        17,
+        20
+      ],
+      "skills": [
+        2
+      ],
+      "counter": "Break adjacency with freeze",
+      "rank": 1
+    },
+    {
+      "id": 111,
+      "index": 11,
+      "name": "Iron Golem",
+      "element": "Metal",
+      "title": "Iron avalanche",
+      "build": [
+        39,
+        2,
+        43
+      ],
+      "skills": [
+        0
+      ],
+      "counter": "Pierce starting armor",
+      "rank": 1
+    },
+    {
+      "id": 112,
+      "index": 12,
+      "name": "Desert Assassin",
+      "element": "Shadow",
+      "title": "Twin cuts",
+      "build": [
+        51,
+        10,
+        54
+      ],
+      "skills": [
+        5
+      ],
+      "counter": "Burst through leech",
+      "rank": 1
+    },
+    {
+      "id": 113,
+      "index": 13,
+      "name": "Ancient Treant",
+      "element": "Nature",
+      "title": "Root prison",
+      "build": [
+        82,
+        23,
+        43
+      ],
+      "skills": [
+        3
+      ],
+      "counter": "Poison through bark",
+      "rank": 1
+    },
+    {
+      "id": 114,
+      "index": 14,
+      "name": "Flame Elemental",
+      "element": "Fire",
+      "title": "Furnace flare",
+      "build": [
+        0,
+        19,
+        78
+      ],
+      "skills": [
+        10
+      ],
+      "counter": "Cleanse burn",
+      "rank": 1
+    },
+    {
+      "id": 115,
+      "index": 15,
+      "name": "Ice Guardian",
+      "element": "Ice",
+      "title": "Glacial lock",
+      "build": [
+        72,
+        71,
+        10
+      ],
+      "skills": [
+        3
+      ],
+      "counter": "Use passive damage",
+      "rank": 1
+    },
+    {
+      "id": 116,
+      "index": 16,
+      "name": "Venom Hydra",
+      "element": "Venom",
+      "title": "Triple bite",
+      "build": [
+        22,
+        9,
+        41
+      ],
+      "skills": [
+        11
+      ],
+      "counter": "Purge stacks",
+      "rank": 1
+    },
+    {
+      "id": 117,
+      "index": 17,
+      "name": "Shadow Knight",
+      "element": "Shadow",
+      "title": "Night oath",
+      "build": [
+        53,
+        16,
+        52
+      ],
+      "skills": [
+        0
+      ],
+      "counter": "Use poison",
+      "rank": 1
+    },
+    {
+      "id": 118,
+      "index": 18,
+      "name": "Arcane Sentinel",
+      "element": "Arcane",
+      "title": "Astral lens",
+      "build": [
+        27,
+        7,
+        29,
+        14
+      ],
+      "skills": [
+        8
+      ],
+      "counter": "Freeze the codex",
+      "rank": 1
+    },
+    {
+      "id": 119,
+      "index": 19,
+      "name": "Blood Witch",
+      "element": "Blood",
+      "title": "Blood price",
+      "build": [
+        55,
+        10,
+        51
+      ],
+      "skills": [
+        5
+      ],
+      "counter": "Punish self damage",
+      "rank": 1
+    },
+    {
+      "id": 120,
+      "index": 20,
+      "name": "Ignaroth",
+      "element": "Fire",
+      "title": "The Ember Tyrant",
+      "build": [
+        12,
+        19,
+        0
+      ],
+      "skills": [
+        10,
+        8
+      ],
+      "counter": "Cleanse the drake’s fire",
+      "rank": 2
+    },
+    {
+      "id": 121,
+      "index": 21,
+      "name": "Abyssal Dragon",
+      "element": "Void",
+      "title": "Black tide",
+      "build": [
+        48,
+        71,
+        46
+      ],
+      "skills": [
+        5,
+        2
+      ],
+      "counter": "Shield the first wave",
+      "rank": 2
+    },
+    {
+      "id": 122,
+      "index": 22,
+      "name": "Eternal Lich",
+      "element": "Shadow",
+      "title": "Undying pact",
+      "build": [
+        33,
+        51,
+        54,
+        44
+      ],
+      "skills": [
+        9,
+        5
+      ],
+      "counter": "Stack poison before revival",
+      "rank": 2
+    },
+    {
+      "id": 123,
+      "index": 23,
+      "name": "Celestial Titan",
+      "element": "Holy",
+      "title": "Sun judgment",
+      "build": [
+        18,
+        40,
+        2
+      ],
+      "skills": [
+        3,
+        2
+      ],
+      "counter": "Pierce the ward",
+      "rank": 2
+    },
+    {
+      "id": 124,
+      "index": 24,
+      "name": "Infernal Colossus",
+      "element": "Fire",
+      "title": "Magma crash",
+      "build": [
+        76,
+        78,
+        19
+      ],
+      "skills": [
+        10,
+        3
+      ],
+      "counter": "Strip shields",
+      "rank": 2
+    },
+    {
+      "id": 125,
+      "index": 25,
+      "name": "Void Leviathan",
+      "element": "Void",
+      "title": "World hunger",
+      "build": [
+        21,
+        48,
+        10
+      ],
+      "skills": [
+        8,
+        2
+      ],
+      "counter": "Heal piercing damage",
+      "rank": 2
+    },
+    {
+      "id": 126,
+      "index": 26,
+      "name": "Ancient Phoenix",
+      "element": "Fire",
+      "title": "Ash rebirth",
+      "build": [
+        86,
+        19,
+        18
+      ],
+      "skills": [
+        10,
+        5
+      ],
+      "counter": "Cleanse the embers",
+      "rank": 2
+    },
+    {
+      "id": 127,
+      "index": 27,
+      "name": "Storm Sovereign",
+      "element": "Storm",
+      "title": "Sky rupture",
+      "build": [
+        34,
+        65,
+        1
+      ],
+      "skills": [
+        8,
+        5
+      ],
+      "counter": "Freeze Stormspire",
+      "rank": 2
+    },
+    {
+      "id": 128,
+      "index": 28,
+      "name": "Frost Behemoth",
+      "element": "Ice",
+      "title": "Endless winter",
+      "build": [
+        75,
+        4,
+        74
+      ],
+      "skills": [
+        8,
+        2
+      ],
+      "counter": "Bring passive triggers",
+      "rank": 2
+    },
+    {
+      "id": 129,
+      "index": 29,
+      "name": "The Eternal Merchant",
+      "element": "Gold",
+      "title": "Final bargain",
+      "build": [
+        89,
+        69,
+        13
+      ],
+      "skills": [
+        0,
+        3
+      ],
+      "counter": "Break wealth shields",
+      "rank": 2
+    }
+  ]
+}

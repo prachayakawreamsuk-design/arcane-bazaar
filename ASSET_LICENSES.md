@@ -9,3 +9,5 @@ The combat glyphs, trajectories and duration tracks are original procedural SVG 
 The spell projectiles, glyphs, shield outlines and impact fragments in CombatFX are procedural SVG drawn for this project. The comparison frames are gameplay captures.
 
 The VFX Laboratory uses original procedural graphics. All eight sprite strips, bloom textures and particle shapes are generated locally. Impact layers use synthesized Web Audio oscillators.
+
+The 30 m0 through m29 monster portraits and the Ignaroth panorama are original OpenAI-generated illustrations for this game. Content/Hunt contains JPEG derivatives of the game artwork. Monster audio uses synthesized Web Audio. The Noon and Ignaroth documentation images are browser captures.

@@ -1,0 +1,1196 @@
+{
+  "rules": 1,
+  "data": [
+    {
+      "name": "Infernal Blade",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Weapon Fire",
+      "base": {
+        "hit": 35,
+        "fire": 5
+      },
+      "id": 0,
+      "hero": -1,
+      "art": "/art/i0.webp"
+    },
+    {
+      "name": "Thunder Core",
+      "size": 3,
+      "seconds": 5,
+      "tags": "Magic Technology",
+      "base": {
+        "hit": 80,
+        "tech": 24
+      },
+      "id": 1,
+      "hero": -1,
+      "art": "/art/i1.webp"
+    },
+    {
+      "name": "Guardian Shield",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Shield",
+      "base": {
+        "guard": 45
+      },
+      "id": 2,
+      "hero": -1,
+      "art": "/art/i2.webp"
+    },
+    {
+      "name": "Chrono Crystal",
+      "size": 1,
+      "seconds": 6,
+      "tags": "Support",
+      "base": {
+        "charge": 1
+      },
+      "id": 3,
+      "hero": -1,
+      "art": "/art/i3.webp"
+    },
+    {
+      "name": "Frozen Heart",
+      "size": 2,
+      "seconds": 7,
+      "tags": "Magic Ice",
+      "base": {
+        "ice": 2
+      },
+      "id": 4,
+      "hero": -1,
+      "art": "/art/i4.webp"
+    },
+    {
+      "name": "Phoenix Feather",
+      "size": 1,
+      "seconds": 0,
+      "tags": "Fire Relic",
+      "base": {
+        "revive": 14
+      },
+      "id": 5,
+      "hero": -1,
+      "art": "/art/i5.webp"
+    },
+    {
+      "name": "Merchant's Crown",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Economy",
+      "base": {
+        "income": 2,
+        "coin": 2
+      },
+      "id": 6,
+      "hero": -1,
+      "art": "/art/i6.webp"
+    },
+    {
+      "name": "Arcane Battery",
+      "size": 1,
+      "seconds": 0,
+      "tags": "Technology",
+      "base": {
+        "battery": 45
+      },
+      "id": 7,
+      "hero": -1,
+      "art": "/art/i7.webp"
+    },
+    {
+      "name": "Rose Tonic",
+      "size": 1,
+      "seconds": 4,
+      "tags": "Potion",
+      "base": {
+        "heal": 20,
+        "clean": 3
+      },
+      "id": 8,
+      "hero": -1,
+      "art": "/art/i8.webp"
+    },
+    {
+      "name": "Basilisk Oil",
+      "size": 1,
+      "seconds": 4,
+      "tags": "Potion",
+      "base": {
+        "toxin": 3
+      },
+      "id": 9,
+      "hero": -1,
+      "art": "/art/i9.webp"
+    },
+    {
+      "name": "Bloodthorn",
+      "size": 1,
+      "seconds": 2,
+      "tags": "Weapon",
+      "base": {
+        "hit": 10,
+        "leech": 50
+      },
+      "id": 10,
+      "hero": -1,
+      "art": "/art/i10.webp"
+    },
+    {
+      "name": "Chalice of Dawn",
+      "size": 2,
+      "seconds": 6,
+      "tags": "Relic",
+      "base": {
+        "heal": 25,
+        "aid": 6
+      },
+      "id": 11,
+      "hero": -1,
+      "art": "/art/i11.webp"
+    },
+    {
+      "name": "Pyre Drake",
+      "size": 3,
+      "seconds": 4,
+      "tags": "Companion Fire",
+      "base": {
+        "hit": 48,
+        "fire": 9,
+        "blaze": 2
+      },
+      "id": 12,
+      "hero": -1,
+      "art": "/art/i12.webp"
+    },
+    {
+      "name": "Lucky Penny",
+      "size": 1,
+      "seconds": 3,
+      "tags": "Economy",
+      "base": {
+        "income": 1,
+        "wealth": 1
+      },
+      "id": 13,
+      "hero": -1,
+      "art": "/art/i13.webp"
+    },
+    {
+      "name": "Astral Cap",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Magic",
+      "base": {
+        "arc": 10,
+        "guard": 12
+      },
+      "id": 14,
+      "hero": -1,
+      "art": "/art/i14.webp"
+    },
+    {
+      "name": "Icicle Lance",
+      "size": 2,
+      "seconds": 3.5,
+      "tags": "Weapon Ice",
+      "base": {
+        "hit": 35,
+        "slow": 0.7
+      },
+      "id": 15,
+      "hero": -1,
+      "art": "/art/i15.webp"
+    },
+    {
+      "name": "Iron Mantle",
+      "size": 2,
+      "seconds": 0,
+      "tags": "Armor",
+      "base": {
+        "start": 70,
+        "thorns": 5
+      },
+      "id": 16,
+      "hero": -1,
+      "art": "/art/i16.webp"
+    },
+    {
+      "name": "Sunmane",
+      "size": 3,
+      "seconds": 3,
+      "tags": "Companion",
+      "base": {
+        "hit": 34,
+        "pack": 13,
+        "crit": 20
+      },
+      "id": 17,
+      "hero": -1,
+      "art": "/art/i17.webp"
+    },
+    {
+      "name": "Sun Staff",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Magic Fire",
+      "base": {
+        "hit": 32,
+        "heal": 18,
+        "fire": 2
+      },
+      "id": 18,
+      "hero": -1,
+      "art": "/art/i18.webp"
+    },
+    {
+      "name": "Emberstone",
+      "size": 1,
+      "seconds": 2,
+      "tags": "Fire",
+      "base": {
+        "fire": 4
+      },
+      "id": 19,
+      "hero": -1,
+      "art": "/art/i19.webp"
+    },
+    {
+      "name": "Spirit Wolf",
+      "size": 2,
+      "seconds": 2.5,
+      "tags": "Companion Magic",
+      "base": {
+        "hit": 18,
+        "edge": 6
+      },
+      "id": 20,
+      "hero": -1,
+      "art": "/art/i20.webp"
+    },
+    {
+      "name": "Rift Gate",
+      "size": 3,
+      "seconds": 5,
+      "tags": "Magic",
+      "base": {
+        "pierce": 56,
+        "rush": 2
+      },
+      "id": 21,
+      "hero": -1,
+      "art": "/art/i21.webp"
+    },
+    {
+      "name": "Jade Viper",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Companion",
+      "base": {
+        "toxin": 3,
+        "venom": 3
+      },
+      "id": 22,
+      "hero": -1,
+      "art": "/art/i22.webp"
+    },
+    {
+      "name": "Lotus Bloom",
+      "size": 1,
+      "seconds": 0,
+      "tags": "Relic",
+      "base": {
+        "regen": 5
+      },
+      "id": 23,
+      "hero": -1,
+      "art": "/art/i23.webp"
+    },
+    {
+      "name": "Cinderlock",
+      "size": 2,
+      "seconds": 1.5,
+      "tags": "Weapon Technology",
+      "base": {
+        "hit": 23,
+        "ammo": 3
+      },
+      "id": 24,
+      "hero": 0,
+      "art": "/art/i24.webp"
+    },
+    {
+      "name": "Sunshot Rounds",
+      "size": 1,
+      "seconds": 3,
+      "tags": "Technology",
+      "base": {
+        "reload": 2,
+        "fire": 3
+      },
+      "id": 25,
+      "hero": 0,
+      "art": "/art/i25.webp"
+    },
+    {
+      "name": "Brass Falcon",
+      "size": 3,
+      "seconds": 3,
+      "tags": "Technology Companion Weapon",
+      "base": {
+        "hit": 27,
+        "chain": 2,
+        "boost": 0.5
+      },
+      "id": 26,
+      "hero": 0,
+      "art": "/art/i26.webp"
+    },
+    {
+      "name": "Star Codex",
+      "size": 2,
+      "seconds": 2.5,
+      "tags": "Magic",
+      "base": {
+        "hit": 28,
+        "swift": 0.4
+      },
+      "id": 27,
+      "hero": 1,
+      "art": "/art/i27.webp"
+    },
+    {
+      "name": "Falling Star",
+      "size": 3,
+      "seconds": 5,
+      "tags": "Magic Fire",
+      "base": {
+        "hit": 70,
+        "arc": 9,
+        "fire": 6
+      },
+      "id": 28,
+      "hero": 1,
+      "art": "/art/i28.webp"
+    },
+    {
+      "name": "Violet Wand",
+      "size": 1,
+      "seconds": 2,
+      "tags": "Magic",
+      "base": {
+        "hit": 11,
+        "edge": 2
+      },
+      "id": 29,
+      "hero": 1,
+      "art": "/art/i29.webp"
+    },
+    {
+      "name": "Sands of Time",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Magic",
+      "base": {
+        "hit": 39,
+        "charge": 0.6
+      },
+      "id": 30,
+      "hero": 2,
+      "art": "/art/i30.webp"
+    },
+    {
+      "name": "Epoch Dial",
+      "size": 3,
+      "seconds": 4,
+      "tags": "Technology",
+      "base": {
+        "hit": 49,
+        "slow": 1,
+        "rush": 1.5
+      },
+      "id": 31,
+      "hero": 2,
+      "art": "/art/i31.webp"
+    },
+    {
+      "name": "Emerald Loop",
+      "size": 1,
+      "seconds": 2,
+      "tags": "Relic",
+      "base": {
+        "hit": 14,
+        "echo": 3
+      },
+      "id": 32,
+      "hero": 2,
+      "art": "/art/i32.webp"
+    },
+    {
+      "name": "Ashen Halo",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Fire",
+      "base": {
+        "fire": 8,
+        "revive": 20
+      },
+      "id": 33,
+      "hero": -1,
+      "art": "/art/i33.webp"
+    },
+    {
+      "name": "Stormspire",
+      "size": 3,
+      "seconds": 3.5,
+      "tags": "Magic Technology",
+      "base": {
+        "hit": 45,
+        "tech": 20,
+        "chain": 1
+      },
+      "id": 34,
+      "hero": -1,
+      "art": "/art/i34.webp"
+    },
+    {
+      "name": "Aeon Wyrm",
+      "size": 3,
+      "seconds": 3,
+      "tags": "Companion Magic",
+      "base": {
+        "hit": 50,
+        "ice": 1,
+        "charge": 1
+      },
+      "id": 35,
+      "hero": -1,
+      "art": "/art/i35.webp"
+    },
+    {
+      "name": "Marching Drum",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Support",
+      "base": {
+        "boost": 1.2,
+        "guard": 16
+      },
+      "id": 36,
+      "hero": -1,
+      "art": "/art/i36.webp"
+    },
+    {
+      "name": "Horn of Valor",
+      "size": 1,
+      "seconds": 5,
+      "tags": "Support",
+      "base": {
+        "pack": 12,
+        "rush": 1
+      },
+      "id": 37,
+      "hero": -1,
+      "art": "/art/i37.webp"
+    },
+    {
+      "name": "Wild Quiver",
+      "size": 1,
+      "seconds": 2.5,
+      "tags": "Weapon Fire",
+      "base": {
+        "hit": 9,
+        "fire": 3,
+        "ammo": 5
+      },
+      "id": 38,
+      "hero": -1,
+      "art": "/art/i38.webp"
+    },
+    {
+      "name": "Siege Hammer",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Weapon",
+      "base": {
+        "dispel": 55,
+        "hit": 44
+      },
+      "id": 39,
+      "hero": -1,
+      "art": "/art/i39.webp"
+    },
+    {
+      "name": "Starlight Bow",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Weapon Magic",
+      "base": {
+        "hit": 20,
+        "chain": 1,
+        "crit": 30
+      },
+      "id": 40,
+      "hero": -1,
+      "art": "/art/i40.webp"
+    },
+    {
+      "name": "Serpent Eye",
+      "size": 1,
+      "seconds": 4,
+      "tags": "Relic",
+      "base": {
+        "toxin": 2,
+        "slow": 0.5
+      },
+      "id": 41,
+      "hero": -1,
+      "art": "/art/i41.webp"
+    },
+    {
+      "name": "Molten Fist",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Weapon Fire",
+      "base": {
+        "hit": 24,
+        "fire": 2,
+        "rage": 45
+      },
+      "id": 42,
+      "hero": -1,
+      "art": "/art/i42.webp"
+    },
+    {
+      "name": "Legion Helm",
+      "size": 1,
+      "seconds": 4,
+      "tags": "Armor",
+      "base": {
+        "guard": 17,
+        "bash": 14
+      },
+      "id": 43,
+      "hero": -1,
+      "art": "/art/i43.webp"
+    },
+    {
+      "name": "Ruby Oath",
+      "size": 1,
+      "seconds": 0,
+      "tags": "Cursed",
+      "base": {
+        "spark": 9,
+        "drain": 2
+      },
+      "id": 44,
+      "hero": -1,
+      "art": "/art/i44.webp"
+    },
+    {
+      "name": "Anchor of Tides",
+      "size": 3,
+      "seconds": 5,
+      "tags": "Weapon",
+      "base": {
+        "hit": 65,
+        "ward": 4
+      },
+      "id": 45,
+      "hero": -1,
+      "art": "/art/i45.webp"
+    },
+    {
+      "name": "Storm Medusa",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Companion Magic",
+      "base": {
+        "hit": 18,
+        "toxin": 3,
+        "chain": 1
+      },
+      "id": 46,
+      "hero": -1,
+      "art": "/art/i46.webp"
+    },
+    {
+      "name": "Star of Tides",
+      "size": 1,
+      "seconds": 4,
+      "tags": "Support",
+      "base": {
+        "heal": 12,
+        "rush": 0.8
+      },
+      "id": 47,
+      "hero": -1,
+      "art": "/art/i47.webp"
+    },
+    {
+      "name": "Abyss Trident",
+      "size": 3,
+      "seconds": 4,
+      "tags": "Weapon Ice",
+      "base": {
+        "hit": 60,
+        "chill": 45,
+        "ice": 0.6
+      },
+      "id": 48,
+      "hero": -1,
+      "art": "/art/i48.webp"
+    },
+    {
+      "name": "Siren Song",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Companion",
+      "base": {
+        "heal": 30,
+        "slow": 1.5
+      },
+      "id": 49,
+      "hero": -1,
+      "art": "/art/i49.webp"
+    },
+    {
+      "name": "Moon Pearl",
+      "size": 1,
+      "seconds": 0,
+      "tags": "Relic",
+      "base": {
+        "start": 22,
+        "regen": 3
+      },
+      "id": 50,
+      "hero": -1,
+      "art": "/art/i50.webp"
+    },
+    {
+      "name": "Lunar Sickle",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Magic Weapon",
+      "base": {
+        "pierce": 20,
+        "hit": 12,
+        "leech": 40
+      },
+      "id": 51,
+      "hero": -1,
+      "art": "/art/i51.webp"
+    },
+    {
+      "name": "Dusk Raven",
+      "size": 1,
+      "seconds": 2,
+      "tags": "Companion",
+      "base": {
+        "hit": 6,
+        "pack": 3
+      },
+      "id": 52,
+      "hero": -1,
+      "art": "/art/i52.webp"
+    },
+    {
+      "name": "Grave Tithe",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Cursed",
+      "base": {
+        "pierce": 55,
+        "drain": 15
+      },
+      "id": 53,
+      "hero": -1,
+      "art": "/art/i53.webp"
+    },
+    {
+      "name": "Jinx",
+      "size": 1,
+      "seconds": 1.5,
+      "tags": "Companion",
+      "base": {
+        "hit": 5,
+        "crit": 55
+      },
+      "id": 54,
+      "hero": -1,
+      "art": "/art/i54.webp"
+    },
+    {
+      "name": "Night Rose",
+      "size": 1,
+      "seconds": 4,
+      "tags": "Cursed",
+      "base": {
+        "toxin": 4,
+        "drain": 8
+      },
+      "id": 55,
+      "hero": -1,
+      "art": "/art/i55.webp"
+    },
+    {
+      "name": "Eden Apple",
+      "size": 1,
+      "seconds": 6,
+      "tags": "Potion",
+      "base": {
+        "clean": 15,
+        "guard": 14
+      },
+      "id": 56,
+      "hero": -1,
+      "art": "/art/i56.webp"
+    },
+    {
+      "name": "Piper’s Call",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Support",
+      "base": {
+        "pack": 14,
+        "charge": 0.5
+      },
+      "id": 57,
+      "hero": -1,
+      "art": "/art/i57.webp"
+    },
+    {
+      "name": "Witch Brew",
+      "size": 3,
+      "seconds": 5,
+      "tags": "Potion Magic",
+      "base": {
+        "toxin": 6,
+        "heal": 42,
+        "clean": 5
+      },
+      "id": 58,
+      "hero": -1,
+      "art": "/art/i58.webp"
+    },
+    {
+      "name": "World Tree",
+      "size": 3,
+      "seconds": 5,
+      "tags": "Relic",
+      "base": {
+        "aid": 8,
+        "ward": 3
+      },
+      "id": 59,
+      "hero": -1,
+      "art": "/art/i59.webp"
+    },
+    {
+      "name": "Goldcomb",
+      "size": 1,
+      "seconds": 5,
+      "tags": "Economy",
+      "base": {
+        "income": 1,
+        "heal": 17
+      },
+      "id": 60,
+      "hero": -1,
+      "art": "/art/i60.webp"
+    },
+    {
+      "name": "Iron Express",
+      "size": 3,
+      "seconds": 4,
+      "tags": "Technology",
+      "base": {
+        "hit": 48,
+        "echo": 15,
+        "forge": 8
+      },
+      "id": 61,
+      "hero": -1,
+      "art": "/art/i61.webp"
+    },
+    {
+      "name": "Cloud Skiff",
+      "size": 3,
+      "seconds": 3,
+      "tags": "Technology",
+      "base": {
+        "hit": 25,
+        "chain": 1,
+        "reload": 1,
+        "crit": 15
+      },
+      "id": 62,
+      "hero": -1,
+      "art": "/art/i62.webp"
+    },
+    {
+      "name": "Torque Key",
+      "size": 1,
+      "seconds": 3,
+      "tags": "Technology",
+      "base": {
+        "forge": 6,
+        "charge": 0.3
+      },
+      "id": 63,
+      "hero": -1,
+      "art": "/art/i63.webp"
+    },
+    {
+      "name": "Clockguard",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Technology Armor",
+      "base": {
+        "guard": 25,
+        "forge": 7,
+        "thorns": 2
+      },
+      "id": 64,
+      "hero": -1,
+      "art": "/art/i64.webp"
+    },
+    {
+      "name": "Dynamo",
+      "size": 1,
+      "seconds": 0,
+      "tags": "Technology",
+      "base": {
+        "spark": 6
+      },
+      "id": 65,
+      "hero": -1,
+      "art": "/art/i65.webp"
+    },
+    {
+      "name": "Silk Purse",
+      "size": 1,
+      "seconds": 0,
+      "tags": "Economy",
+      "base": {
+        "income": 3,
+        "start": 15
+      },
+      "id": 66,
+      "hero": -1,
+      "art": "/art/i66.webp"
+    },
+    {
+      "name": "Sovereign Rod",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Economy Magic",
+      "base": {
+        "wealth": 1,
+        "arc": 6
+      },
+      "id": 67,
+      "hero": -1,
+      "art": "/art/i67.webp"
+    },
+    {
+      "name": "Jade Caravan",
+      "size": 3,
+      "seconds": 5,
+      "tags": "Economy Companion",
+      "base": {
+        "income": 2,
+        "guard": 45,
+        "bash": 40
+      },
+      "id": 68,
+      "hero": -1,
+      "art": "/art/i68.webp"
+    },
+    {
+      "name": "Scales of Fate",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Economy",
+      "base": {
+        "coin": 1,
+        "wealth": 1
+      },
+      "id": 69,
+      "hero": -1,
+      "art": "/art/i69.webp"
+    },
+    {
+      "name": "Hope Diamond",
+      "size": 1,
+      "seconds": 6,
+      "tags": "Economy",
+      "base": {
+        "coin": 1,
+        "clean": 4
+      },
+      "id": 70,
+      "hero": -1,
+      "art": "/art/i70.webp"
+    },
+    {
+      "name": "Winter Owl",
+      "size": 1,
+      "seconds": 3,
+      "tags": "Companion Ice",
+      "base": {
+        "hit": 12,
+        "chill": 25
+      },
+      "id": 71,
+      "hero": -1,
+      "art": "/art/i71.webp"
+    },
+    {
+      "name": "Glacier",
+      "size": 3,
+      "seconds": 6,
+      "tags": "Ice",
+      "base": {
+        "ice": 2.5,
+        "guard": 60
+      },
+      "id": 72,
+      "hero": -1,
+      "art": "/art/i72.webp"
+    },
+    {
+      "name": "Frost Mirror",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Magic Ice",
+      "base": {
+        "guard": 25,
+        "ice": 0.8,
+        "thorns": 3
+      },
+      "id": 73,
+      "hero": -1,
+      "art": "/art/i73.webp"
+    },
+    {
+      "name": "Snow Sigil",
+      "size": 1,
+      "seconds": 5,
+      "tags": "Magic Ice",
+      "base": {
+        "ice": 1,
+        "hit": 8
+      },
+      "id": 74,
+      "hero": -1,
+      "art": "/art/i74.webp"
+    },
+    {
+      "name": "White King",
+      "size": 3,
+      "seconds": 4,
+      "tags": "Companion Ice",
+      "base": {
+        "hit": 50,
+        "pack": 10,
+        "chill": 35
+      },
+      "id": 75,
+      "hero": -1,
+      "art": "/art/i75.webp"
+    },
+    {
+      "name": "Cinder Titan",
+      "size": 3,
+      "seconds": 4,
+      "tags": "Fire Armor",
+      "base": {
+        "hit": 35,
+        "fire": 6,
+        "bash": 35
+      },
+      "id": 76,
+      "hero": -1,
+      "art": "/art/i76.webp"
+    },
+    {
+      "name": "Caldera",
+      "size": 3,
+      "seconds": 6,
+      "tags": "Fire",
+      "base": {
+        "fire": 18,
+        "dispel": 45
+      },
+      "id": 77,
+      "hero": -1,
+      "art": "/art/i77.webp"
+    },
+    {
+      "name": "Smelter",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Technology Fire",
+      "base": {
+        "forge": 9,
+        "fire": 4
+      },
+      "id": 78,
+      "hero": -1,
+      "art": "/art/i78.webp"
+    },
+    {
+      "name": "Campfire",
+      "size": 1,
+      "seconds": 5,
+      "tags": "Fire",
+      "base": {
+        "fire": 4,
+        "heal": 13
+      },
+      "id": 79,
+      "hero": -1,
+      "art": "/art/i79.webp"
+    },
+    {
+      "name": "Doomfall",
+      "size": 3,
+      "seconds": 7,
+      "tags": "Magic Fire",
+      "base": {
+        "hit": 110,
+        "fire": 8,
+        "blaze": 3
+      },
+      "id": 80,
+      "hero": -1,
+      "art": "/art/i80.webp"
+    },
+    {
+      "name": "Sand Scourge",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Companion",
+      "base": {
+        "hit": 18,
+        "toxin": 2,
+        "crit": 15
+      },
+      "id": 81,
+      "hero": -1,
+      "art": "/art/i81.webp"
+    },
+    {
+      "name": "Briar Wall",
+      "size": 2,
+      "seconds": 5,
+      "tags": "Shield",
+      "base": {
+        "guard": 35,
+        "thorns": 6
+      },
+      "id": 82,
+      "hero": -1,
+      "art": "/art/i82.webp"
+    },
+    {
+      "name": "Spore Cloud",
+      "size": 1,
+      "seconds": 5,
+      "tags": "Potion",
+      "base": {
+        "toxin": 2,
+        "clean": 6
+      },
+      "id": 83,
+      "hero": -1,
+      "art": "/art/i83.webp"
+    },
+    {
+      "name": "Plague Mask",
+      "size": 2,
+      "seconds": 4,
+      "tags": "Armor",
+      "base": {
+        "venom": 5,
+        "toxin": 2,
+        "guard": 18
+      },
+      "id": 84,
+      "hero": -1,
+      "art": "/art/i84.webp"
+    },
+    {
+      "name": "Jewel Beetle",
+      "size": 1,
+      "seconds": 3,
+      "tags": "Companion",
+      "base": {
+        "guard": 10,
+        "pack": 4
+      },
+      "id": 85,
+      "hero": -1,
+      "art": "/art/i85.webp"
+    },
+    {
+      "name": "Sunbird",
+      "size": 3,
+      "seconds": 3,
+      "tags": "Fire Companion",
+      "base": {
+        "fire": 8,
+        "revive": 20,
+        "hit": 32
+      },
+      "id": 86,
+      "hero": -1,
+      "art": "/art/i86.webp"
+    },
+    {
+      "name": "Astral Matron",
+      "size": 3,
+      "seconds": 4,
+      "tags": "Magic",
+      "base": {
+        "arc": 16,
+        "swift": 0.8,
+        "heal": 25
+      },
+      "id": 87,
+      "hero": -1,
+      "art": "/art/i87.webp"
+    },
+    {
+      "name": "Evergreen Rift",
+      "size": 2,
+      "seconds": 3,
+      "tags": "Magic",
+      "base": {
+        "charge": 1,
+        "hit": 30,
+        "slow": 0.7
+      },
+      "id": 88,
+      "hero": -1,
+      "art": "/art/i88.webp"
+    },
+    {
+      "name": "King of Kings",
+      "size": 3,
+      "seconds": 3,
+      "tags": "Companion Economy",
+      "base": {
+        "wealth": 1,
+        "pack": 15,
+        "guard": 20
+      },
+      "id": 89,
+      "hero": -1,
+      "art": "/art/i89.webp"
+    }
+  ]
+}

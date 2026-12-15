@@ -1,0 +1,53 @@
+{
+  "rules": 1,
+  "data": [
+    [
+      "Iron Pact",
+      "Start with 65 shield."
+    ],
+    [
+      "Vitality",
+      "Gain 80 maximum health."
+    ],
+    [
+      "Precision",
+      "Gain 12% critical chance."
+    ],
+    [
+      "Solar Blessing",
+      "Healing and shield effects gain 25%."
+    ],
+    [
+      "Deep Pockets",
+      "Gain 4 extra gold each dawn."
+    ],
+    [
+      "Overclock",
+      "Items in the first and last occupied positions recover 18% faster."
+    ],
+    [
+      "Deadeye",
+      "Weapons deal 30% more direct damage."
+    ],
+    [
+      "Nova",
+      "Every third Magic cast gains another 35 damage."
+    ],
+    [
+      "Time Loop",
+      "Start with 25% cooldown charge."
+    ],
+    [
+      "Last Stand",
+      "Gain 90 shield once when below 30% health."
+    ],
+    [
+      "Wildfire",
+      "Double your burn applications."
+    ],
+    [
+      "Venomcraft",
+      "Apply 1 more poison per application."
+    ]
+  ]
+}

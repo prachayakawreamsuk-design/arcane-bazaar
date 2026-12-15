@@ -1,8 +1,14 @@
 # Arcane Bazaar — The Eternal Market
 
-Build a traveling collection, visit six stalls each day and challenge a ghost at midnight. Choose Cassian, Lyra or Orin. Reach ten victories before five losses or draws.
+Build a traveling collection, choose one hunt at Noon and challenge a ghost at Night. Choose Cassian, Lyra or Orin. Reach ten victories before five losses or draws.
 
-![Choose a path](docs/board.jpg)
+![Noon selection](docs/hunt.jpg)
+
+Choose Bestiary → Preview intro to watch Ignaroth without starting a run. For a real encounter, reach the third period and select Hard on day one. Use landscape on phones. Progress belongs to the current browser and site origin. Static hosting uses developer ghosts.
+
+![Ignaroth](docs/ignaroth.jpg)
+
+See [Monster database](MONSTER_DATABASE.md), [native setup and limits](UE5_MIGRATION.md) and [checks](QA_REPORT.md).
 
 ## Play
 
@@ -33,7 +39,7 @@ For browser tests set CHROME_BIN to a Chromium executable or install the Playwri
 
 ## Ghosts and saves
 
-Development and preview share the Vite middleware in vite.config.ts. A browser sends its equipped build and run statistics at midnight. The service identifies browsers with a random cookie, matches compatible snapshots and simulates both sides. Use two independent browser profiles on the same server to try it. Static hosting and the standalone edition use labeled developer ghosts when there is no service. Serve dist at the origin root. Keep Vite on a trusted machine. Deployment to a public multiplayer service requires the work in [ROADMAP.md](ROADMAP.md).
+Development and preview share the Vite middleware in vite.config.ts. A browser sends its equipped build and run statistics at 21:00. The service identifies browsers with a random cookie, matches compatible snapshots and simulates both sides. Use two independent browser profiles on the same server to try it. Static hosting and the standalone edition use labeled developer ghosts when there is no service. Serve dist at the origin root. Keep Vite on a trusted machine. Deployment to a public multiplayer service requires the work in [ROADMAP.md](ROADMAP.md).
 
 Browser saves are local to the origin. Switching ports or clearing site data can make a run unavailable. A locked battle restarts with the same opponent and seed on Continue.
 

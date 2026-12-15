@@ -1,0 +1,7 @@
+{
+  "FileVersion":3,
+  "Category":"Games",
+  "Description":"Arcane Bazaar - Noon combat slice",
+  "Modules":[{"Name":"ArcaneBazaar","Type":"Runtime","LoadingPhase":"Default"}],
+  "Plugins":[{"Name":"Niagara","Enabled":true}]
+}

@@ -11,7 +11,10 @@
     "balance": "tsx tests/balance.ts",
     "browser": "tsx tests/browser.ts",
     "portable": "node scripts/portable.mjs",
-    "journeys": "tsx tests/journeys.ts"
+    "journeys": "tsx tests/journeys.ts",
+    "export:hunt": "tsx scripts/export-hunt.ts",
+    "browser:hunt": "tsx tests/hunt-browser.ts",
+    "test:native": "npm run export:hunt && g++ -std=c++17 -O2 -Wall -Wextra -Werror -Iunreal/ArcaneBazaar/Source/ArcaneBazaar/Public tests/native.cpp unreal/ArcaneBazaar/Source/ArcaneBazaar/Private/MarketFight.cpp -o .artifacts/duels && .artifacts/duels < .artifacts/duels.txt"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",

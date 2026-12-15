@@ -317,3 +317,30 @@ export function impactSound(
 export function fxQuality() {
   return settings?.quality ?? 2
 }
+
+export function monsterVoice(index: number, short: boolean) {
+  if (!ctx || !settings.sound) return
+  const t = ctx.currentTime,
+    v = settings.sound * (short ? 0.00025 : 0.0011)
+  const root = 142 - (index % 10) * 4 - Math.floor(index / 10) * 29
+  const length = short ? 0.24 : 1.25
+  for (const ratio of [1, 0.49, 1.53]) {
+    const osc = ctx.createOscillator(),
+      gain = ctx.createGain(),
+      filter = ctx.createBiquadFilter()
+    osc.type = 'sawtooth'
+    osc.frequency.setValueAtTime(root * ratio, t)
+    osc.frequency.exponentialRampToValueAtTime(
+      root * ratio * 1.7,
+      t + length * 0.26,
+    )
+    osc.frequency.exponentialRampToValueAtTime(root * ratio * 0.58, t + length)
+    filter.frequency.value = 360 + (index % 10) * 45
+    gain.gain.setValueAtTime(0.00001, t)
+    gain.gain.exponentialRampToValueAtTime(v, t + 0.04)
+    gain.gain.exponentialRampToValueAtTime(0.00001, t + length)
+    osc.connect(filter).connect(gain).connect(ctx.destination)
+    osc.start(t)
+    osc.stop(t + length)
+  }
+}

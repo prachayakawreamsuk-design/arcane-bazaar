@@ -1,3 +1,4 @@
+import { monsterById } from './monsters'
 import { CardEffects } from './CardEffects'
 import {
   useEffect,
@@ -334,11 +335,20 @@ export function Life({
   const hp = state?.hp ?? max
   return (
     <div className="life">
-      <img src={art(monster ? 'e' + monster : 'h' + hero)} />
+      <img
+        src={art(
+          monster
+            ? monsterById(monster)
+              ? 'm' + monsterById(monster).index
+              : 'e' + monster
+            : 'h' + hero,
+        )}
+      />
       <div>
         <span className="status">
           {monster
-            ? [
+            ? (monsterById(monster)?.name ??
+              [
                 '',
                 'Infernal',
                 '',
@@ -351,7 +361,7 @@ export function Life({
                 'Frost Titan',
                 'Viper',
                 'Warlord',
-              ][monster]
+              ][monster])
             : heroes[hero].name}
           {!!state?.shield && (
             <b>
