@@ -3,3 +3,10 @@ dist/
 *.log
 .artifacts/
 .arcane-ghosts*
+
+/unreal/*/Binaries/
+/unreal/*/DerivedDataCache/
+/unreal/*/Intermediate/
+/unreal/*/Saved/
+/unreal/*/.vs/
+*.sln

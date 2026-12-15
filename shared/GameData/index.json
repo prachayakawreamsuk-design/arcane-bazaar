@@ -1,0 +1,123 @@
+{
+  "rules": 1,
+  "data": {
+    "tiers": [
+      "Bronze",
+      "Silver",
+      "Gold",
+      "Diamond",
+      "Legendary"
+    ],
+    "times": [
+      "Dawn",
+      "Morning",
+      "Noon",
+      "Afternoon",
+      "Evening",
+      "Night"
+    ],
+    "recipes": [
+      [
+        0,
+        5,
+        33
+      ],
+      [
+        1,
+        7,
+        34
+      ],
+      [
+        3,
+        4,
+        35
+      ],
+      [
+        12,
+        19,
+        86
+      ],
+      [
+        14,
+        18,
+        87
+      ],
+      [
+        21,
+        23,
+        88
+      ],
+      [
+        17,
+        6,
+        89
+      ]
+    ],
+    "bounty": [
+      {
+        "gold": 4,
+        "xp": 1,
+        "chance": 0
+      },
+      {
+        "gold": 7,
+        "xp": 2,
+        "chance": 25
+      },
+      {
+        "gold": 11,
+        "xp": 3,
+        "chance": 60
+      }
+    ],
+    "lanes": [
+      "Easy",
+      "Normal",
+      "Hard"
+    ],
+    "effects": {
+      "hit": "damage",
+      "fire": "burn",
+      "toxin": "poison",
+      "guard": "shield",
+      "heal": "healing",
+      "ice": "s freeze to one active enemy item",
+      "charge": "s charge to active neighbors",
+      "income": "gold at dawn",
+      "revive": "% HP on lethal damage once",
+      "coin": "shield per gold (max 30 gold)",
+      "battery": "damage per 3 adjacent Magic casts",
+      "tech": "bonus damage per adjacent Technology use since last cast",
+      "ammo": "shots before skipping a cast to reload",
+      "reload": "ammo restored to each weapon",
+      "clean": "stacks removed from each affliction",
+      "leech": "% direct damage as healing",
+      "pierce": "damage through shields",
+      "crit": "% extra critical chance",
+      "slow": "s delay to one active enemy item",
+      "dispel": "enemy shield removed",
+      "bash": "% of current shield as damage",
+      "wealth": "damage per gold (max 30 gold)",
+      "chain": "extra hits at half damage",
+      "rush": "s charge to one random other active item",
+      "start": "shield at battle start",
+      "rage": "damage when below half health",
+      "pack": "damage per Companion",
+      "arc": "damage per Magic item",
+      "edge": "damage per neighbor",
+      "ward": "shield per occupied slot",
+      "regen": "HP every second",
+      "thorns": "damage when struck by a direct attack",
+      "blaze": "damage per enemy burn",
+      "venom": "damage per enemy poison",
+      "aid": "healing per occupied slot",
+      "boost": "s charge to other active Weapons",
+      "spark": "damage per adjacent cast",
+      "drain": "HP cost",
+      "echo": "damage per previous cast of this item",
+      "chill": "damage if an enemy item is frozen",
+      "forge": "shield per Technology item",
+      "swift": "s charge to other active Magic items"
+    }
+  }
+}

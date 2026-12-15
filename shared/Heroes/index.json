@@ -1,0 +1,41 @@
+{
+  "rules": 1,
+  "data": [
+    {
+      "name": "Cassian",
+      "role": "Gunsmith",
+      "passive": "Weapons have +17% critical chance. A critical doubles direct damage.",
+      "start": [
+        24,
+        25,
+        0,
+        10
+      ],
+      "color": "#ff804b"
+    },
+    {
+      "name": "Lyra",
+      "role": "Archmage",
+      "passive": "Every third Magic cast deals 22 extra damage.",
+      "start": [
+        27,
+        7,
+        29,
+        4
+      ],
+      "color": "#ce94ff"
+    },
+    {
+      "name": "Orin",
+      "role": "Chronomancer",
+      "passive": "All active items recover 12% faster.",
+      "start": [
+        30,
+        3,
+        32,
+        2
+      ],
+      "color": "#44f7ce"
+    }
+  ]
+}
