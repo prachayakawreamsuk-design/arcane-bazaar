@@ -31,3 +31,9 @@ The engine combines the measured SVG scene and the Canvas 2D additive pass. Both
 CombatFX subscribes to the simulation timeline. A visual frame interpolates only within a 50 ms tick. Critical hits come from logged crit flags. Shield depletion is reconstructed in event order from the preceding frame, shield grants, strips and absorbed damage. Web Audio uses one chord per rendered event batch, prioritizing critical hits and mixing special accents. No presentation code runs in battle.ts. The laboratory uses experiment() to simulate a developer opponent with increased HP and equipped neighbors for passive triggers. Only per-item tuning is persisted in arcane-vfx-1.
 
 At period index 2 the run accepts one of three hunt events. The seed and day select the roster. Choosing locks a duel and marks huntedDay before entering intro. Completion and Skip share the same guarded transition into battle. Resolution grants eligible loot once. Previously saved duels retain old ID handling. The Bestiary mounts the reveal independently and never starts a simulation. See UE5_MIGRATION.md for native boundaries.
+
+## Celestial VFX
+
+CombatFX orders visible casts by weight, fusion status and decay. VFXEngine sends one lead spell to the center gate and up to two to the material renderer. Celestial.ts builds tapered wakes from position() using a reusable centerline and normals. Effects use replay ticks with fractional interpolation during playback. The center gate clips to the space between rows. No visual state is stored in battle snapshots.
+
+Run npm run build, then node_modules/.bin/tsx tests/celestial-browser.ts for paused capture, hit, seek and reduced motion. Run tests/lab-browser.ts separately for desktop and touch viewport timing. Avoid running multiple Chromium jobs during performance measurements.

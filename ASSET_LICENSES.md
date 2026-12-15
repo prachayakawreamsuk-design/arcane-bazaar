@@ -11,3 +11,5 @@ The spell projectiles, glyphs, shield outlines and impact fragments in CombatFX 
 The VFX Laboratory uses original procedural graphics. All eight sprite strips, bloom textures and particle shapes are generated locally. Impact layers use synthesized Web Audio oscillators.
 
 The 30 m0 through m29 monster portraits and the Ignaroth panorama are original OpenAI-generated illustrations for this game. Content/Hunt contains JPEG derivatives of the game artwork. Monster audio uses synthesized Web Audio. The Noon and Ignaroth documentation images are browser captures.
+
+Celestial VFX uses original procedural Canvas paths, CSS artwork and Web Audio synthesis. docs/celestial.jpg is a montage of frames from the in-game VFX Laboratory.

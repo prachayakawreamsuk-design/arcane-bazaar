@@ -49,3 +49,9 @@ The production Chromium run passed with WebGL software rendering. A separate bro
 npm run test:native compiled the portable source with g++ C++17 and warnings as errors. All 450 fixtures matched the TypeScript result, final tick and a rolling checksum of per-tick HP, shield, burn, poison, freeze, ammo and last activation for 3 starter heroes × 30 opponents × days 1, 4, 7, 10 and 13. This covers a subset of boards. The UE module still requires an engine build.
 
 npm run balance completed 3,000 simulated matches including 32 draws. npm run journeys completed 120 seeded runs with 26 Cassian, 20 Lyra and 30 Orin victories. The scripted strategy selects Easy at Noon. These figures do not measure human lane balance.
+
+## Celestial VFX
+
+The production build and 21 tests passed. The browser regression passed including inventory, reload, Night, replay, two local ghost sessions and validation. The Laboratory generated real combats for all 90 items across all five tiers. A separate Chromium test sampled 12 selected items including the seven fusion recipes. It compared Canvas pixels across pause, impact and seek back, then checked that reduced motion clears the overlay. Instrumented Web Audio playback detected the expected root notes for all eight schools.
+
+The two silent comparison clips use identical seeded encounters and a controlled 20 Hz browser clock played at half speed. They were captured before final refinements to the edge margins and path sampling. The montage in docs uses the final build. The clips do not measure frame rate. Actual mobile hardware and an Unreal build are outside these web checks.
