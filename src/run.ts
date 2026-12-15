@@ -21,14 +21,14 @@ import {
 import { type Duel, type Snapshot, RULES, simulate } from './battle.ts'
 export const events = [
   ['Grand Bazaar', 0, 'Shop three curios'],
-  ['Ember Hunt', 1, 'Battle for 6 gold + 1 XP'],
+  ['Monster Hunt', 1, 'Easy'],
   ['Lost Treasure', 2, 'Take a free relic'],
   ['The Oracle', 3, 'Gain 2 extra XP'],
   ['Sun Forge', 4, 'One free upgrade'],
   ['Sacred Grove', 5, 'Gain 35 max health'],
   ['Owl Archives', 6, 'Study a new skill'],
   ['Shadow Market', 7, 'Shop higher tiers'],
-  ['Dragon’s Lair', 8, 'Boss • 10 gold + 2 XP'],
+  ['Monster Hunt', 8, 'Hard'],
   ['Guild Vault', 13, 'Collect 5 gold'],
   ['Fusion Lab', 14, 'Fuse or take 4 gold'],
   ['Iron Caravan', 0, 'Shop weapons'],

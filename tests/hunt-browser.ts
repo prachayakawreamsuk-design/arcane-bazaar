@@ -14,6 +14,31 @@ const dir = '.artifacts/hunt'
 mkdirSync(dir, { recursive: true })
 const errors: string[] = []
 try {
+  const catalog = await browser.newPage({
+    viewport: { width: 844, height: 390 },
+    isMobile: true,
+    hasTouch: true,
+  })
+  catalog.setDefaultTimeout(5000)
+  catalog.on('pageerror', (e) => errors.push(e.message))
+  await catalog.goto(server.resolvedUrls!.local[0])
+  await catalog.getByRole('button', { name: 'Bestiary' }).tap()
+  const selector = catalog.locator('.bestiary select')
+  assert.equal(await selector.locator('option').count(), 30)
+  for (let i = 0; i < 30; i++) {
+    await selector.selectOption(String(i))
+    await catalog
+      .locator('.bestiary img')
+      .evaluate((img: HTMLImageElement) => img.decode())
+    await catalog
+      .locator('.bestiary .primary')
+      .evaluate((el: HTMLButtonElement) => el.click())
+    await catalog
+      .locator('.reveal .minor')
+      .evaluate((el: HTMLButtonElement) => el.click())
+  }
+  await catalog.close()
+  console.log('30 bestiary previews')
   for (const mobile of [true, false]) {
     const page = await browser.newPage({
       viewport: mobile

@@ -4,9 +4,9 @@ Test environment used Node 24.22.3, Vite 8.4.3 and headless Chromium on Linux. T
 
 | Check | Result |
 |---|---|
-| npm test | 9 passed, 0 failed. Covers artwork, capacity, swap, combat lock, trade, fusion, recovery, PvE, cooldowns, simultaneous lethal events, deterministic replay, bounded chains, victory, defeat and level-up progression |
+| npm test | 20 passed, 0 failed. Covers artwork, capacity, swap, combat lock, trade, fusion, recovery, PvE, cooldowns, simultaneous lethal events, deterministic replay, bounded chains, victory, defeat and level-up progression |
 | npm run build | TypeScript and production bundling passed. Vite reported nonfatal Lucide module directive warnings |
-| npm run browser | Passed against dist. Checked menu dialogs, item search, settings, upgrade, buy, sale, reload, six event choices, midnight, locked reload, log, result, replay and day two. The stash test opens both rows, rejects a locked slot, moves a two-slot card in both directions, swaps occupied cards and checks both ways to close storage |
+| npm run browser | Passed against dist. Checked menu dialogs, item search, settings, upgrade, buy, sale, reload, five event choices, Night, locked reload, log, result, replay and day two. The stash test opens both rows, rejects a locked slot, moves a two-slot card in both directions, swaps occupied cards and checks both ways to close storage |
 | Ghost API | Isolated second session received the first saved player build. An invalid board returned HTTP 400. The first empty-pool encounter had the developer label |
 | npm run balance | 3,000 duels completed |
 | npm run journeys | 120 runs terminated under standard rules |
@@ -41,3 +41,11 @@ Chromium checked an off-center grab at two mouse positions, cancellation with Es
 - The production build, 17 tests, Chromium smoke suite, and effects-browser checks passed. All 450 item/tier combinations produced an activation in real simulated duels. The recorded 90-duel fingerprint remains 16e5fbfa66985f6bc1291701b320470e15bddd2a4567e74c42dd4c4255f6b906. Combat, economy and catalog source files are unchanged.
 - After building, run `npx tsx tests/lab-browser.ts` to check scrubbing, live canvas pixels, tier and passive selection, local tuning, reset, audio nodes and closing the lab without a run save. Run `npx tsx tests/lab-capture.ts` for eight elemental casts, crit and shield-break labels and oscillator schedules. Set CAPTURE=1 for 20 Hz JPEG capture. The demonstration video uses those frames plus a second pass mirroring the game's oscillator and gain schedules into Web Audio offline rendering, normalized for listening.
 - Three-second requestAnimationFrame samples in the Star Codex preview with headless Chromium and WebGL disabled measured 53.4 FPS at 1440×810 and 56.0 FPS at 844×390 with touch emulation. These are single-run browser callbacks, not guaranteed GPU frame rates. The 60 FPS target remains unverified on physical devices. The normal browser suite also exercised the Pixi integration under SwiftShader.
+
+## Monster Hunt checks
+
+The production Chromium run passed with WebGL software rendering. A separate browser:hunt run disabled WebGL, decoded all 30 portraits, opened and dismissed all Bestiary previews, tapped the Hard lane and Skip at 844×390 with touch emulation, and let the 4.4 second reveal finish at 1280×720. Its capture uses a seeded Noon save and controlled browser clock. The MP4 is a silent sequence of game frames, not an FPS benchmark. Physical Android and iOS were not tested.
+
+npm run test:native compiled the portable source with g++ C++17 and warnings as errors. All 450 fixtures matched the TypeScript result, final tick and a rolling checksum of per-tick HP, shield, burn, poison, freeze, ammo and last activation for 3 starter heroes × 30 opponents × days 1, 4, 7, 10 and 13. This covers a subset of boards. The UE module still requires an engine build.
+
+npm run balance completed 3,000 simulated matches including 32 draws. npm run journeys completed 120 seeded runs with 26 Cassian, 20 Lyra and 30 Orin victories. The scripted strategy selects Easy at Noon. These figures do not measure human lane balance.

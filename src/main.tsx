@@ -1184,9 +1184,9 @@ function App() {
                 </p>
                 <h3>Ghost matches</h3>
                 <p>
-                  Midnight matches share your anonymous build with the game
-                  server for other players to face. Where no match is available,
-                  a labeled developer ghost takes its place. Progress saves on
+                  Night matches share your anonymous build with the game server
+                  for other players to face. Where no match is available, a
+                  labeled developer ghost takes its place. Progress saves on
                   this browser.
                 </p>
               </div>
