@@ -12,3 +12,6 @@
 | Windows installer and live service | Not implemented | Browser release only |
 
 All three heroes are playable immediately. The interface is in English. A mouse and landscape display are recommended. The server is for trusted local play. No public hosting has been configured.
+
+## UE5 overhaul checkpoint
+Baseline 554671a is preserved locally and remotely on backup/pre-ue5-554671a. This branch develops the optional native project and the browser hunt together. Unreal Editor and RunUAT are absent on this Linux host. No native asset or packaged build is claimed.
